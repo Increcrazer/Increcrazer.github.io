@@ -10,7 +10,7 @@
     FREE-SPACE QUANTUM LINK
     从光路参数，到成码率曲线
     Li2025 有限码长 · SDV 三强度 · X / Z 两基信号态成钥
-    载入 MATLAB 对照示例恢复页面默认修改参数后">
+    载入 MATLAB 物理/安全参数恢复页面默认修改">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -438,14 +438,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    8.9k
+                    10k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    46 分
+                    51 分
                 </div>
                 
 
@@ -473,7 +473,7 @@
     <span class="qkd-eyebrow">FREE-SPACE QUANTUM LINK</span>
     <h2>从光路参数，到成码率曲线</h2>
     <p>Li2025 有限码长 · SDV 三强度 · X / Z 两基信号态成钥</p>
-    <div class="qkd-actions"><button type="button" id="qkd-preset">载入 MATLAB 对照示例</button><button type="button" id="qkd-reset" class="qkd-quiet">恢复页面默认</button><span id="qkd-storage" class="qkd-muted">修改参数后自动计算</span></div>
+    <div class="qkd-actions"><button type="button" id="qkd-preset">载入 MATLAB 物理/安全参数</button><button type="button" id="qkd-reset" class="qkd-quiet">恢复页面默认</button><span id="qkd-storage" class="qkd-muted">修改参数后自动计算</span></div>
   </header>
   <div class="qkd-notice">下列数值是仿真示例，请替换为实验标定值。调整参数即可重画曲线；曲线采用当前固定分发配置；可针对当前查看点优化 S/D 光强。</div>
   <div id="qkd-error" role="alert" hidden=""></div>
@@ -483,7 +483,7 @@
         <h3><span>01</span> 光源与分发配置</h3>
         <div class="qkd-grid">
           <label>重频 / MHz<input id="qkd-frequency" type="number" value="625" min="0" step="1"></label>
-          <label>发送脉冲总数 N<input id="qkd-N" type="number" value="625000000" min="1" step="any"></label>
+          <label>隐私放大输入块 / bit<input id="qkd-privacyBlock" type="number" value="500000" min="1" step="1"></label>
         </div>
         <div class="qkd-intensities">
           <span>状态</span><span>平均光子数</span><span>发送概率</span>
@@ -492,7 +492,7 @@
           <strong>真空 V</strong><input aria-label="真空态平均光子数" id="qkd-w" type="number" value="0.0002" min="0" step="0.0001"><output id="qkd-pV">0.25</output>
         </div>
         <p class="qkd-hint">真空态允许残余光；要求 μ &gt; ν &gt; w ≥ 0，三个发送概率均大于零。真空态概率由另外两态自动补足。光强在本次扫描中固定。</p>
-        <div class="qkd-inline qkd-derived"><span>计算结果 · 本块发送时长</span><strong id="qkd-duration">—</strong></div>
+        <div class="qkd-inline qkd-derived"><span>当前查看点 · 成钥块积累时间</span><strong id="qkd-duration">—</strong></div>
         <details><summary>光源平均功率</summary>
           <label>波长 / nm<input id="qkd-wavelength" type="number" value="1550.92" min="0" step="0.01"></label>
           <div class="qkd-table-wrap"><table class="qkd-result-table"><caption>光源计算结果</caption><tbody>
@@ -547,6 +547,16 @@
       </section>
       <section class="qkd-card">
         <h3><span>03</span> 有限码长与探测参数</h3>
+        <div class="qkd-grid qkd-block-controls">
+          <label>基矢比对后处理批 / bit<input id="qkd-basisBlock" type="number" value="100000" min="1" step="1"></label>
+        </div>
+        <label class="qkd-block-controls">隐私放大块计数口径（X/Z 合计）<select class="browser-default" id="qkd-privacyBasis"><option value="retainedSignal" selected="">信号态 · 匹配基 · 抽样后</option><option value="siftedSignal">信号态 · 匹配基 · 抽样前</option><option value="allRetained">三强度 · 匹配基 · 抽样后</option><option value="allSifted">三强度 · 匹配基 · 抽样前</option></select></label>
+        <p class="qkd-hint" id="qkd-block-note">默认 100k 基矢比对、500k 隐私放大。500k 暂按两基信号态抽样后保留比特合计；基矢比对批大小单独记录，不决定隐私放大的统计块。</p>
+        <div class="qkd-table-wrap"><table class="qkd-result-table"><caption>当前查看点的成钥分块结果</caption><tbody>
+          <tr><th scope="row">单个成钥块发送脉冲数</th><td id="qkd-effective-N">—</td></tr>
+          <tr><th scope="row">单个成钥块积累时间 / s</th><td id="qkd-block-time">—</td></tr>
+          <tr><th scope="row">两基信号态保留比特合计</th><td id="qkd-block-kept">—</td></tr>
+        </tbody></table></div>
         <div class="qkd-grid">
           <label>Alice 选 X 概率<input id="qkd-qA" type="number" value="0.5" min="0" max="1" step="0.01"></label>
           <label>Bob 选 X 概率<input id="qkd-qB" type="number" value="0.5" min="0" max="1" step="0.01"></label>
@@ -645,7 +655,11 @@
     <p>其中 s 为输入百分数除以 100，n 和 m 分别是各基、各强度的探测计数与错误计数。使用保留数据重新计算 Chernoff 界、单光子界、相位误码界和纠错泄露；不在最终密钥长度上再乘保留比例。抽样发生在探测之后，探测器负载、死时间修正及实际发送量 N 均不变，成码率仍按完整发送时长 N/f 归一化。这里使用均匀随机抽样的模型均值，未模拟抽样 QBER 选择 LDPC 矩阵的过程。0% 时恢复未扣除公开样本的原核心计算。</p>
     <h4>密钥长度与成码率</h4>
 <div class="qkd-equation" aria-label="有限码长密钥表达式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>B</mi><mo>∈</mo><mo>{</mo><mi>X</mi><mo>,</mo><mi>Z</mi><mo>}</mo></mrow></munder><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">h</mi><mrow><mo>(</mo><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow><mo>−</mo><msub><mi>λ</mi><mtext>EC</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\ell_{\mathrm{raw}}=\sum_{B\in\{X,Z\}}n_{B,1}^{L}[1-h(\phi_B^{U})]-\lambda_{\mathrm{EC}}-\Delta_{\mathrm{sec}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="最终非负整数密钥长度"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>ℓ</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mo>⌊</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub><mo>,</mo><msub><mi>ℓ</mi><mtext>raw</mtext></msub></mrow><mo>)</mo></mrow></mrow><mo>⌋</mo></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\ell=\max\{0,\lfloor\min(n_{X,S}+n_{Z,S},\ell_{\mathrm{raw}})\rfloor\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="每脉冲成码率与每秒成码率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mi>ℓ</mi><mi>N</mi></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mi>ℓ</mi></mrow><mi>N</mi></mfrac></mrow></mrow><annotation encoding="application/x-tex">r=\frac{\ell}{N},\qquad R=\frac{f\ell}{N}</annotation></semantics></math></div>    <p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup></mrow><annotation encoding="application/x-tex">n_{B,1}^{L}</annotation></semantics></math> 是扣除公开样本后，本基信号态单光子实际计数下界，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow><annotation encoding="application/x-tex">\phi_B^{U}</annotation></semantics></math> 是相位误码率上界；<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> 的单位是 bit/pulse，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> 的单位是 bit/s。单光子错误数上界使用本基信号态总错误数，沿用式 (16)。</p>
-<div class="qkd-equation" aria-label="密钥长度安全修正项"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>2</mn><msub><mi>ε</mi><mtext>cor</mtext></msub></mfrac></mrow><mo>+</mo><mn>4</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt><msub><mi>ε</mi><mtext>PA</mtext></msub><mover><mi>ε</mi><mo>^</mo></mover></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}</annotation></semantics></math></div>    <h4>独立统计参数（页面默认）</h4>
+<div class="qkd-equation" aria-label="密钥长度安全修正项"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>2</mn><msub><mi>ε</mi><mtext>cor</mtext></msub></mfrac></mrow><mo>+</mo><mn>4</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt><msub><mi>ε</mi><mtext>PA</mtext></msub><mover><mi>ε</mi><mo>^</mo></mover></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}</annotation></semantics></math></div>    <h4>分块与积累时间</h4>
+    <p>页面默认基矢比对批大小为 100,000 条，隐私放大输入块为 500,000 bit。500k 默认指 X/Z 两基信号态匹配并扣除公开抽样后的保留比特合计，不是发送脉冲数，也不是最终输出密钥长度；可切换计数口径。诱骗态与真空态统计取自同一积累时段。每个距离点分别计算一次完整块的有限码长界及安全修正。</p>
+    <div class="qkd-equation" aria-label="固定隐私放大块积累时间"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mtext>block</mtext></msub><mo>=</mo><mfrac><msub><mi>M</mi><mtext>PA</mtext></msub><msub><mi>C</mi><mtext>target</mtext></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>N</mi><mtext>block</mtext></msub><mo>=</mo><mi>f</mi><msub><mi>T</mi><mtext>block</mtext></msub><mo>,</mo><mspace width="1em"></mspace><mi>R</mi><mo>=</mo><mfrac><mi>ℓ</mi><msub><mi>T</mi><mtext>block</mtext></msub></mfrac></mrow></math></div>
+    <p>M_PA 是所选口径的目标计数，C_target 是该口径的每秒计数。默认 C_target=(1−s)(C_X,S+C_Z,S)，因此每块保留信号计数合计恰为 500k。计数与时间采用模型期望值，不逐脉冲模拟随机到达或整批缓冲；这是固定块大小的链路规划估算。未加入基矢比对/纠错/隐私放大的计算延迟、整批等待或认证通信开销。Li2025 的“Laser-communication-based key distillation”步骤 (2) 先公开抽样 10%，步骤 (3) 对每 100k 筛选密钥进行 LDPC 编码；Extended Data Table 3 将 R_PA 定义为每次隐私放大处理的筛选密钥数。论文及 keyComm.c 未明确 500k 是否包含诱骗态计数；本页默认信号态口径是根据成钥公式作的实现推定，可切换为三强度抽样后合计。发送脉冲数 N 不再作为输入，而是由当前计数率和目标块大小自动计算；载入 MATLAB 参数只同步物理与安全参数，不恢复其固定发送量设置。100k 不是独立安全估计块；同口径、无丢包时 500k 对应五个 100k 处理批。keyComm.c 的 New/New2 函数没有设定这两个块长，也不在内部执行公开抽样。曲线按积累满一个完整块后的平均 bit/s 计算，不限制可通信时长；短时实验未满 500k 的尾块舍弃损失未纳入。各块安全参数按单块解释，多块总安全性须另行组合。</p>
+    <h4>独立统计参数（页面默认）</h4>
     <p>默认数值对齐 keyComm.c：sConfidence=1e-7，因此 Chernoff 单侧尾概率为 5e-8；相位统计参数为 epsilonx=1e-10，熵辅助参数也按其末项 epsilonx 取 1e-10；ε_cor 与 ε_PA 均为 2⁻³²。Chernoff 参数分别用于观测到期望界及期望到实际界；相位统计参数只用于相位误码上界。独立模式不套用下面的统一参数分配，也不报告推定的最终总安全参数。</p>
     <p>这里对齐参数取值，不复制 C 文件中的公式差异：本页安全扣减分母仍为 √2·ε_PA·ε̂，C 文件使用 2√2·ε_PA·epsilonx。相同辅助参数下，仅此差异使本页多扣 4 bit；C 中的 X/Z 配对及其他实现差异仍需分别核对。</p>
     <h4>安全参数自动分配模式</h4>
@@ -687,7 +701,7 @@
 #li2025-tool .qkd-efficiency-table th:first-child{width:44%}
 @media(max-width:520px){#li2025-tool table.qkd-result-table{font-size:11px}#li2025-tool table.qkd-result-table tr[data-quantity]>th,#li2025-tool table.qkd-result-table tr[data-quantity]>td{padding:8px 6px}}
 #li2025-tool .qkd-optimizer{border:1px solid #d5e3f5;border-radius:9px;background:#f8fbff;padding:14px;margin:16px 0}#li2025-tool .qkd-optimizer h4{margin:0 0 8px;font-size:15px;font-weight:650}#li2025-tool .qkd-optimizer .qkd-hint{margin:8px 0}#li2025-tool .qkd-optimizer .qkd-actions{margin-top:10px}#li2025-tool .qkd-opt-bounds{margin:10px 0}#li2025-tool #qkd-opt-status{color:#315a85}#li2025-tool #qkd-opt-results td{font-variant-numeric:tabular-nums}
-#li2025-tool .qkd-security-fields{margin-top:12px}#li2025-tool #qkd-epsCor,#li2025-tool #qkd-epsPA{font-size:11px;letter-spacing:-.25px}
+#li2025-tool .qkd-block-controls{margin-top:12px}#li2025-tool input:disabled{background:#f2f5f9;color:#63758a}#li2025-tool .qkd-security-fields{margin-top:12px}#li2025-tool #qkd-epsCor,#li2025-tool #qkd-epsPA{font-size:11px;letter-spacing:-.25px}
 </style>
 
 <script id="li2025-core">
@@ -757,6 +771,14 @@
     const sampling=p.sampling===undefined ? 0 : p.sampling;
     check(Number.isFinite(sampling)&&sampling>=0&&sampling<=1,'公开抽样比例须在 0% 到 100% 之间。');
     const keep=1-sampling;
+    const blockMode=p.blockMode??'pulses',privacyBasis=p.privacyBasis??'retainedSignal';
+    check(['pulses','privacy'].includes(blockMode),'未知成钥分块方式。');
+    check(['retainedSignal','siftedSignal','allRetained','allSifted'].includes(privacyBasis),'未知隐私放大计数口径。');
+    check(p.basisBlock===undefined||(Number.isSafeInteger(p.basisBlock)&&p.basisBlock>0),'基矢比对批大小须为正安全整数。');
+    if(blockMode==='privacy'){
+      check(Number.isSafeInteger(p.privacyBlock)&&p.privacyBlock>0,'隐私放大输入块须为正安全整数。');
+      check(!['retainedSignal','allRetained'].includes(privacyBasis)||keep>0,'抽样比例为 100% 时无法积累抽样后隐私放大输入块。');
+    }
     const windowEfficiency=p.windowEfficiency===undefined ? erf(p.gate*Math.sqrt(Math.log(2))/p.fwhm) : p.windowEfficiency;
     check(Number.isFinite(windowEfficiency)&&windowEfficiency>=0&&windowEfficiency<=1,'窗口效率须在 0 到 1 之间。');
     const pdc=[(p.dc[0]+p.dc[1])/2*p.gate,(p.dc[2]+p.dc[3])/2*p.gate];
@@ -792,14 +814,26 @@
         m[j]=p.k.map((k,i)=>p.N*Cdt[j]*(P[j]*p.pk[i]*(pdc[j]+mis[j]*(-Math.expm1(-eta*k)))+p.afterpulse*D[i]/2));
       }
       check(n.flat().reduce((s,x)=>s+x,0)<=p.N*(1+1e-12) && m.every((row,j)=>row.every((x,i)=>x<=n[j][i])),'模型产生了不一致的探测/误码计数，请检查输入。');
-      // Uniform public disclosure thins accepted records after detector deadtime.
-      // Keep N and f unchanged: rates refer to the full physical transmission.
+      // Accumulate one PA block using the same detector rates at this loss.
+      // basisBlock is a processing batch size, not an independent PA/security block.
+      let effectiveN=p.N;
+      if(blockMode==='privacy'){
+        const allIntensities=['allSifted','allRetained'].includes(privacyBasis);
+        const afterSampling=['retainedSignal','allRetained'].includes(privacyBasis);
+        const targetCounts=(allIntensities?n.flat().reduce((s,x)=>s+x,0):n[0][0]+n[1][0])*(afterSampling?keep:1);
+        effectiveN=targetCounts>0?p.privacyBlock/(targetCounts/p.N):0;
+        check(Number.isFinite(effectiveN),'所需发送脉冲数超出数值范围，请检查链路参数。');
+        const scale=effectiveN/p.N;
+        for(let j=0;j<2;j++){n[j]=n[j].map(x=>x*scale);m[j]=m[j].map(x=>x*scale);}
+      }
+      const blockAvailable=effectiveN>0,duration=blockAvailable?effectiveN/p.f:null;
+      // Uniform disclosure occurs after detection; rates include the full acquisition time.
       const nDetected=n.map(row=>row.slice()),mDetected=m.map(row=>row.slice());
       const nSampled=nDetected.map(row=>row.map(x=>sampling*x));
       for(let j=0;j<2;j++) { n[j]=n[j].map(x=>keep*x); m[j]=m[j].map(x=>keep*x); }
       const qber=n.map((row,j)=>row[0]===0 ? 0 : m[j][0]/row[0]);
       const leak=p.fEC*n.reduce((s,row,j)=>s+row[0]*entropy(qber[j]),0);
-      const expected=n.map(row=>row.map(x=>expectedBounds(x,xiChernoff,p.N))), n1Expected=[],n1=[];
+      const expected=n.map(row=>row.map(x=>expectedBounds(x,xiChernoff,effectiveN))), n1Expected=[],n1=[];
       for (let j=0;j<2;j++) {
         const L=expected[j].map(x=>x[0]), U=expected[j].map(x=>x[1]), prob=p.pk.map(x=>x*P[j]);
         const numerator=A*a[0]*L[1]/prob[1]-B*a[0]*U[0]/prob[0]-C*a[0]*U[2]/prob[2];
@@ -811,8 +845,8 @@
       const privacy=n1.map((x,j)=>x*(1-entropy(phi[j])));
       const lRaw=privacy[0]+privacy[1]-leak-correction;
       const l=Math.max(0,Math.floor(Math.min(n[0][0]+n[1][0],lRaw)));
-      return {loss,l,lRaw,rate:l/p.N,rateHz:p.f*l/p.N,n,m,qber,n1Expected,n1,e1,phi,privacy,leak,correction,Cdt,sourceValid,windowEfficiency,eta,sampling,keep,nDetected,mDetected,nSampled,security,
-        status:!sourceValid?'source_condition_failed':n1.some(x=>x<=0)?'insufficient_single_photon_counts':l===0?'no_positive_key':'ok'};
+      return {loss,l,lRaw,rate:blockAvailable?l/effectiveN:0,rateHz:blockAvailable?p.f*l/effectiveN:0,effectiveN:blockAvailable?effectiveN:null,duration,blockMode,privacyBasis,privacyBlock:blockMode==='privacy'?p.privacyBlock:null,basisBlock:p.basisBlock??null,n,m,qber,n1Expected,n1,e1,phi,privacy,leak,correction,Cdt,sourceValid,windowEfficiency,eta,sampling,keep,nDetected,mDetected,nSampled,security,
+        status:!blockAvailable?'no_detections':!sourceValid?'source_condition_failed':n1.some(x=>x<=0)?'insufficient_single_photon_counts':l===0?'no_positive_key':'ok'};
     }
     return {atLoss,windowEfficiency,sourceValid,security};
   }
@@ -847,13 +881,13 @@
     check(muHigh>muLow&&bounds[1][1]>nuLow,'当前真空态与搜索范围不兼容，请增大 S/D 上限。');
     let evaluations=1,best={k:p.k.slice(),result:baseline},lastYield=now();
     const cache=new Map(),points=[];
-    const score=r=>r.sourceValid&&Number.isFinite(r.lRaw)?r.lRaw:-Infinity;
+    const score=r=>r.sourceValid&&Number.isFinite(r.lRaw)?(p.blockMode==='privacy'?(r.effectiveN>0?p.f*r.lRaw/r.effectiveN:-Infinity):r.lRaw):-Infinity;
     const key=k=>k.join(',');
     cache.set(key(p.k),best);
     const aborted=()=>{if(settings.signal?.aborted){const e=new Error('已取消优化');e.name='AbortError';throw e;}};
     const stop=()=>evaluations>=maxEvaluations?'evaluation_limit':now()-start>=maxMs?'time_limit':'';
     const decode=u=>{const mu=muLow+(muHigh-muLow)*u[0],upper=Math.min(bounds[1][1],mu-w-gap);return [mu,Math.exp(Math.log(nuLow)+u[1]*Math.log(upper/nuLow)),w];};
-    const better=(a,b)=>a.result.l>b.result.l||(a.result.l===b.result.l&&score(a.result)>score(b.result));
+    const better=(a,b)=>a.result.rateHz>b.result.rateHz||(a.result.rateHz===b.result.rateHz&&score(a.result)>score(b.result));
     async function evaluate(u){
       aborted();if(stop())return null;
       const k=decode(u),id=key(k);let point=cache.get(id);
@@ -896,7 +930,7 @@
     aborted();
     // Re-evaluate the exact returned intensities and include the original configuration.
     const verified=engine.calculate({...p,k:best.k.slice()},loss);
-    if(verified.l<baseline.l)best={k:p.k.slice(),result:baseline};else best.result=verified;
+    if(verified.rateHz<baseline.rateHz)best={k:p.k.slice(),result:baseline};else best.result=verified;
     const elapsedMs=now()-start,reason=stop()||'converged';
     return {baseline,result:best.result,k:best.result.l>0?best.k.slice():null,candidateK:best.k.slice(),fixedVacuum:w,
       evaluations,elapsedMs,reason,bounds:bounds.map(b=>b.slice()),loss,status:best.result.l>0?'positive_key_found':'no_positive_key_found'};
@@ -931,7 +965,10 @@
     const f=read('frequency')*1e6, epsCor=read('epsCor');
     const etaBob=['optical','coupling','filter','detector'].map(id=>bounded(id,0,1)).reduce((a,b)=>a*b,1);
     const background=bounded('background',0,Number.MAX_VALUE)/4;
-    const p={N:read('N'),f,sampling:bounded('sampling',0,100)/100,k:[read('mu'),read('nu'),read('w')],pk,etaBob,qA:read('qA'),qB:read('qB'),eX:read('eX'),eZ:read('eZ'),fEC:read('fEC'),gate:read('gate')*1e-12,fwhm:read('fwhm')*1e-12,deadtime:read('deadtime')*1e-9,afterpulse:read('afterpulse'),epsCor,securityMode:$('securityMode').value,dc:['dX0','dX1','dZ0','dZ1'].map(id=>bounded(id,0,Number.MAX_VALUE)+background)};
+    // N=1 is an internal probability-normalization reference, not the block length.
+    // The actual emitted pulse count is computed per channel point as effectiveN.
+    const p={N:1,f,sampling:bounded('sampling',0,100)/100,k:[read('mu'),read('nu'),read('w')],pk,etaBob,qA:read('qA'),qB:read('qB'),eX:read('eX'),eZ:read('eZ'),fEC:read('fEC'),gate:read('gate')*1e-12,fwhm:read('fwhm')*1e-12,deadtime:read('deadtime')*1e-9,afterpulse:read('afterpulse'),epsCor,securityMode:$('securityMode').value,dc:['dX0','dX1','dZ0','dZ1'].map(id=>bounded(id,0,Number.MAX_VALUE)+background)};
+    p.blockMode='privacy';p.basisBlock=read('basisBlock');p.privacyBasis=$('privacyBasis').value;p.privacyBlock=read('privacyBlock');
     if(p.securityMode==='independent'){p.epsChernoff=read('epsChernoff');p.epsPhase=read('epsPhase');p.epsHat=read('epsHat');p.epsPA=read('epsPA');}
     else p.epsSec=bounded('epsTotal',0,1,true)/2-epsCor;
     if($('windowMode').value==='manual')p.windowEfficiency=bounded('windowEfficiency',0,1);
@@ -952,6 +989,9 @@
   $('security-keycomm').addEventListener('click',()=>{
     $('securityMode').value='independent';$('epsChernoff').value='5e-8';$('epsPhase').value='1e-10';$('epsHat').value='1e-10';$('epsPA').value=String(2**-32);$('epsCor').value=String(2**-32);update();
   });
+  function syncBlockMode(){
+    text('block-note','Li2025 明确 100k 筛选密钥做一次 LDPC、500k 做隐私放大，10% 抽样在前。默认将 500k 解释为抽样后信号态输入（强度口径为推定，可切换）；发送脉冲数和积累时间自动计算。不按每 100k 重复扣隐私放大修正。');
+  }
   function syncWindowMode(){
     const manual=$('windowMode').value==='manual';$('manual-window').hidden=!manual;$('windowEfficiency').readOnly=!manual;
     $('window-controls').classList.toggle('qkd-window-auto',!manual);
@@ -966,7 +1006,7 @@
   function lossAt(x,c) { return $('axis').value==='loss'?x:engine.channelLoss(x,c.geometry); }
   function fail(error) {
     state=null;chartMap=null;$('error').hidden=false;text('error',error.message);text('status','请检查参数');
-    ['rate','per-pulse','key','channel','compare-rate','bob','bob-db','bob-optical','bob-optical-db','window-readout','window-db','beam-diameter','space-transmission','space-db','atmosphere-transmission','atmosphereDb','ab-transmission','ab-db','link-transmission','link-loss','retained','duration','power','power-db','energy','mean','performance'].forEach(id=>text(id,'—'));
+    ['rate','per-pulse','key','channel','compare-rate','bob','bob-db','bob-optical','bob-optical-db','window-readout','window-db','beam-diameter','space-transmission','space-db','atmosphere-transmission','atmosphereDb','ab-transmission','ab-db','link-transmission','link-loss','retained','duration','power','power-db','energy','mean','performance','effective-N','block-time','block-kept'].forEach(id=>text(id,'—'));
     $('chart').innerHTML='';$('detail').innerHTML='';$('tooltip').hidden=true;
     ['svg','json','pin','current','slider'].forEach(id=>$(id).disabled=true);
   }
@@ -974,7 +1014,7 @@
     invalidateOptimization();
     clearTimeout(debounce);
     try {
-      syncWindowMode();syncSecurityMode();
+      syncWindowMode();syncSecurityMode();syncBlockMode();
       const startTime=performance.now(), config=readConfig(), model=engine.createModel(config.p);
       const from=read('start'),to=read('end'),step=read('step');
       if (from<0||to<=from||step<=0) throw new Error('扫描范围须满足 0 ≤ 起点 < 终点，步长大于零。');
@@ -993,7 +1033,7 @@
       const mean=config.p.k.reduce((s,k,i)=>s+k*config.p.pk[i],0);
       const energy=6.62607015e-34*299792458/(config.wavelength*1e-9),power=config.p.f*mean*energy;
       text('retained',percent(1-config.p.sampling));
-      text('duration',format(config.p.N/config.p.f)+' s');text('mean',format(mean,7));
+      text('mean',format(mean,7));
       text('energy',energy.toExponential(6));text('power',format(power*1e9));text('power-db',(10*Math.log10(power*1000)).toFixed(3));
       const efficiencyDb=x=>x>0?(10*Math.log10(x)).toFixed(3):'−∞';
       text('window-readout',percent(model.windowEfficiency));text('window-db',efficiencyDb(model.windowEfficiency));
@@ -1011,8 +1051,10 @@
       if(displayedPoint!==value)invalidateOptimization();displayedPoint=value;
       const r=state.model.atLoss(lossAt(value,state.config));
       $('current').value=Number(value.toPrecision(10));$('slider').value=value;
+      text('duration',r.duration===null?'无法积累':format(r.duration,7)+' s');
+      text('effective-N',format(r.effectiveN,9));text('block-time',format(r.duration,8));text('block-kept',format(r.n[0][0]+r.n[1][0],9));
       text('rate',prettyRate(r.rateHz));text('per-pulse',format(r.rate,7)+' bit/pulse');text('key',r.l.toLocaleString('en-US',{maximumFractionDigits:0}));text('channel',r.loss.toFixed(3)+' dB');
-      const labels={ok:'当前点可成码',no_positive_key:'当前点无正密钥',source_condition_failed:'光源界条件不成立',insufficient_single_photon_counts:'单光子统计不足'};
+      const labels={no_detections:'无探测计数，无法积累成钥块',ok:'当前点可成码',no_positive_key:'当前点无正密钥',source_condition_failed:'光源界条件不成立',insufficient_single_photon_counts:'单光子统计不足'};
       text('status',labels[r.status]);
       if (comparison) { const old=state.oldModel.atLoss(lossAt(value,comparison));text('compare-rate','对照 '+prettyRate(old.rateHz)+(old.rateHz>0?' · '+(r.rateHz/old.rateHz).toFixed(3)+'×':'')); }
       else text('compare-rate','固定配置仿真');
@@ -1133,7 +1175,7 @@
   $('preset').addEventListener('click',()=>restore(true));$('reset').addEventListener('click',()=>restore(false));
   function download(name,type,body){const url=URL.createObjectURL(new Blob([body],{type}));const link=document.createElement('a');link.href=url;link.download=name;root.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   $('svg').addEventListener('click',()=>{if(!state)return;const svg=$('chart').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.querySelector('[data-hover]').remove();download('Li2025-key-rate.svg','image/svg+xml',new XMLSerializer().serializeToString(svg));});
-  $('json').addEventListener('click',()=>{if(!state)return;download('Li2025-key-rate.json','application/json',JSON.stringify({model:'Li2025 fixed-intensity with uniform public sampling; explicit security allocation; auto mode with 0% sampling matches original MATLAB core',axis:$('axis').value,units:{x:$('axis').value==='loss'?'dB':'km',rate:'bit/pulse',rateHz:'bit/s',loss:'dB'},configuration:state.config,comparisonConfiguration:comparison,currentX:Number($('current').value),curve:state.curve,comparisonCurve:state.oldCurve},null,2));});
+  $('json').addEventListener('click',()=>{if(!state)return;download('Li2025-key-rate.json','application/json',JSON.stringify({model:'Li2025 fixed-intensity; fixed PA input block; uniform public sampling; explicit security allocation; basis batch recorded separately',axis:$('axis').value,units:{x:$('axis').value==='loss'?'dB':'km',rate:'bit/pulse',rateHz:'bit/s',loss:'dB'},configuration:state.config,comparisonConfiguration:comparison,currentX:Number($('current').value),curve:state.curve,comparisonCurve:state.oldCurve},null,2));});
   const converters=[['watts','dbm',v=>v>0?10*Math.log10(v*1000):null],['dbm','watts',v=>10**(v/10)/1000],['transmission','transmissionDb',v=>v>0&&v<=1?10*Math.log10(v):null],['transmissionDb','transmission',v=>v<=0?10**(v/10):null]];
   converters.forEach(([from,to,fn])=>$(from).addEventListener('input',()=>{const raw=$(from).value.trim(),v=Number(raw),answer=raw&&Number.isFinite(v)?fn(v):null;$(to).value=answer!==null&&Number.isFinite(answer)?Number(answer.toPrecision(12)):'';}));
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(state){drawChart();showPoint(Number($('current').value));}},100);});
@@ -1641,7 +1683,7 @@
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">47.4k</span>
+                        class="white-color">48.5k</span>
             
             
             
@@ -1914,22 +1956,6 @@ $(function () {
     <script src="/libs/instantpage/instantpage.js" type="module"></script>
     
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<!-- <script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script> -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 
 </html>
