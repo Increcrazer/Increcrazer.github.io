@@ -77,9 +77,9 @@
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>LA.init({id:"3Kq7DBTSsyAPWjmI",ck:"3Kq7DBTSsyAPWjmI"})</script>
 
-<meta name="generator" content="Hexo 7.3.0">
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="老王Hub" type="application/atom+xml">
+
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="alternate" href="/atom.xml" title="老王Hub" type="application/atom+xml">
 </head>
 
 <!-- KaTeX 支持 -->
@@ -435,14 +435,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    9.8k
+                    10.8k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    51 分
+                    55 分
                 </div>
                 
 
@@ -577,9 +577,9 @@
             <label><span>最终安全参数 ε<sub>total</sub></span><input id="qkd-epsTotal" type="number" value="2.3283064365386963e-9" min="0" max="1" step="any" disabled=""></label>
           </div>
           <div class="qkd-grid qkd-security-fields" id="qkd-security-independent">
-            <label>Chernoff 单侧尾概率<input id="qkd-epsChernoff" type="number" value="5e-8" min="0" max="1" step="any"></label>
-            <label>相位误码统计参数<input id="qkd-epsPhase" type="number" value="1e-10" min="0" max="1" step="any"></label>
-            <label><span>熵辅助参数 ε̂</span><input id="qkd-epsHat" type="number" value="1e-10" min="0" max="1" step="any"></label>
+            <label><span>Chernoff 单侧尾概率 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub></mrow></math></span><input id="qkd-epsChernoff" type="number" value="5e-8" min="0" max="1" step="any"></label>
+            <label><span>相位误码统计参数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math></span><input id="qkd-epsPhase" type="number" value="1e-10" min="0" max="1" step="any"></label>
+            <label><span>熵辅助参数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover></mrow></math></span><input id="qkd-epsHat" type="number" value="1e-10" min="0" max="1" step="any"></label>
             <label><span>隐私放大参数 ε<sub>PA</sub></span><input id="qkd-epsPA" type="number" value="2.3283064365386963e-10" min="0" max="1" step="any"></label>
           </div>
           <div class="qkd-actions qkd-security-fields"><button type="button" id="qkd-security-defaults" class="qkd-quiet">载入默认安全参数</button></div>
@@ -647,14 +647,38 @@
     <p>其中 s 为输入百分数除以 100，n 和 m 分别是各基、各强度的探测计数与错误计数。使用保留数据重新计算 Chernoff 界、单光子界、相位误码界和纠错泄露；不在最终密钥长度上再乘保留比例。抽样发生在探测之后，不改变探测器负载和死时间修正。固定保留块大小时，抽样比例会影响凑齐整块所需的发送量与时间，成码率按完整积累时长归一化。这里使用均匀随机抽样的模型均值，未模拟抽样 QBER 选择 LDPC 矩阵的过程。0% 表示不公开抽样。</p>
     <h4>密钥长度与成码率</h4>
 <div class="qkd-equation" aria-label="有限码长密钥表达式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>B</mi><mo>∈</mo><mo>{</mo><mi>X</mi><mo>,</mo><mi>Z</mi><mo>}</mo></mrow></munder><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">h</mi><mrow><mo>(</mo><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow><mo>−</mo><msub><mi>λ</mi><mtext>EC</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\ell_{\mathrm{raw}}=\sum_{B\in\{X,Z\}}n_{B,1}^{L}[1-h(\phi_B^{U})]-\lambda_{\mathrm{EC}}-\Delta_{\mathrm{sec}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="最终非负整数密钥长度"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>ℓ</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mo>⌊</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub><mo>,</mo><msub><mi>ℓ</mi><mtext>raw</mtext></msub></mrow><mo>)</mo></mrow></mrow><mo>⌋</mo></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\ell=\max\{0,\lfloor\min(n_{X,S}+n_{Z,S},\ell_{\mathrm{raw}})\rfloor\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="每脉冲成码率与每秒成码率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mi>ℓ</mi><mi>N</mi></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mi>ℓ</mi></mrow><mi>N</mi></mfrac></mrow></mrow><annotation encoding="application/x-tex">r=\frac{\ell}{N},\qquad R=\frac{f\ell}{N}</annotation></semantics></math></div>    <p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup></mrow><annotation encoding="application/x-tex">n_{B,1}^{L}</annotation></semantics></math> 是扣除公开样本后，本基信号态单光子实际计数下界，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow><annotation encoding="application/x-tex">\phi_B^{U}</annotation></semantics></math> 是相位误码率上界；<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> 的单位是 bit/pulse，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> 的单位是 bit/s。单光子错误数上界使用本基信号态总错误数。</p>
-<div class="qkd-equation" aria-label="密钥长度安全修正项"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>2</mn><msub><mi>ε</mi><mtext>cor</mtext></msub></mfrac></mrow><mo>+</mo><mn>4</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt><msub><mi>ε</mi><mtext>PA</mtext></msub><mover><mi>ε</mi><mo>^</mo></mover></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}</annotation></semantics></math></div>    <h4>分块与积累时间</h4>
+<div class="qkd-equation" aria-label="密钥长度安全修正项"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>2</mn><msub><mi>ε</mi><mtext>cor</mtext></msub></mfrac></mrow><mo>+</mo><mn>4</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt><msub><mi>ε</mi><mtext>PA</mtext></msub><mover><mi>ε</mi><mo>^</mo></mover></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}</annotation></semantics></math></div>    <h4>密钥公式中的符号</h4>
+    <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>符号</th><th>含义</th><th>单位／说明</th></tr></thead><tbody>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi></mrow></math></td><td>基矢标签</td><td>X 或 Z；下标 S 表示信号态，下标 1 表示单光子。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>,</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub></mrow></mrow></math></td><td>各基信号态保留计数</td><td>bit；已扣除公开样本，两基合计等于隐私放大输入块大小。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>n</mi><mtext>B,1</mtext><mi>L</mi></msubsup></mrow></math></td><td>当前块实际单光子数下界</td><td>bit；上标 L 为下界，上标 U 为上界。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow></math></td><td>单光子相位误码率上界</td><td>无量纲；由另一基的单光子比特误码上界及抽样余量估计，与 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math> 不是同一物理量。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math></td><td>二元熵函数</td><td>对数底为 2，表示相位误码对应的隐私代价。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mtext>EC</mtext></msub></mrow></math></td><td>整块纠错泄露量</td><td>bit；本页用纠错效率、信号计数与 QBER 估算，在最终输出长度中扣除一次。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></math></td><td>显式安全修正</td><td>bit；由正确性、隐私放大和熵辅助参数给出，不包括统计界造成的间接密钥损失。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>,</mo><mi>ℓ</mi></mrow></mrow></math></td><td>未截断长度、最终输出长度</td><td>bit；最终长度取非负整数，并不超过输入信号比特数。</td></tr>
+    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>N</mi><mo>,</mo><mi>f</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>R</mi></mrow></mrow></math></td><td>发送脉冲数、重频及成码率</td><td>N 为 pulse，f 为 pulse/s，r 为 bit/pulse，R 为 bit/s。</td></tr>
+    </tbody></table></div>
+    <h4>分块与积累时间</h4>
     <p>隐私放大输入块默认 500000 bit，固定为 X/Z 两基信号态匹配并扣除公开抽样后的保留比特合计。诱骗态和真空态统计取自同一积累时段，不加入隐私放大输入。每个扫描点分别计算完整块的有限码长界和安全修正。</p>
     <div class="qkd-equation" aria-label="固定隐私放大块积累时间"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mtext>block</mtext></msub><mo>=</mo><mfrac><msub><mi>M</mi><mtext>PA</mtext></msub><msub><mi>C</mi><mtext>target</mtext></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>N</mi><mtext>block</mtext></msub><mo>=</mo><mi>f</mi><msub><mi>T</mi><mtext>block</mtext></msub><mo>,</mo><mspace width="1em"></mspace><mi>R</mi><mo>=</mo><mfrac><mi>ℓ</mi><msub><mi>T</mi><mtext>block</mtext></msub></mfrac></mrow></math></div>
-    <p>M_PA 为隐私放大输入块大小，C_target=(1−s)(C_X,S+C_Z,S) 为保留信号比特的每秒计数。发送脉冲数 N 与积累时间自动计算。纠错成功后保留数据长度不因公开校验信息而直接缩短；整块纠错泄露量在最终输出长度公式中统一扣除。当前曲线假设纠错成功，不模拟 LDPC 失败、处理和通信等待、认证开销及实验结束时不足整块的数据舍弃。各安全参数按单个成钥块解释。</p>
-    <h4>独立统计参数（页面默认）</h4>
-    <p>默认 Chernoff 单侧尾概率为 5e-8，相位统计参数和熵辅助参数均为 1e-10；ε_cor 与 ε_PA 均为 2⁻³²。Chernoff 参数分别用于观测到期望界及期望到实际界；相位统计参数只用于相位误码上界。独立模式不套用下面的统一参数分配，也不报告推定的最终总安全参数。</p>
-    <p>这里对齐参数取值，不复制 C 文件中的公式差异：本页安全扣减分母仍为 √2·ε_PA·ε̂，C 文件使用 2√2·ε_PA·epsilonx。相同辅助参数下，仅此差异使本页多扣 4 bit；C 中的 X/Z 配对及其他实现差异仍需分别核对。</p>
-    <h4>安全参数自动分配模式</h4>
+    <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mtext>PA</mtext></msub></mrow></math> 为隐私放大输入块大小，单位 bit；<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>target</mtext></msub></mrow></math> 为公开抽样后保留信号比特的计数率，单位 bit/s。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>X,S</mtext></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>Z,S</mtext></msub></mrow></math> 分别为抽样前 X、Z 匹配基信号计数率，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi></mrow></math> 为公开抽样比例。</p>
+<div class="qkd-equation" aria-label="保留信号比特的计数率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>C</mi><mtext>target</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><mo>(</mo><msub><mi>C</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>C</mi><mtext>Z,S</mtext></msub><mo>)</mo></mrow></mrow></math></div>
+    <p>发送脉冲数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math> 与积累时间自动计算。纠错成功后保留数据长度不因公开校验信息而直接缩短；整块纠错泄露量在最终输出长度公式中统一扣除。当前曲线假设纠错成功，不模拟 LDPC 失败、处理和通信等待、认证开销及实验结束时不足整块的数据舍弃。各安全参数按单个成钥块解释。</p>
+    <h4 id="qkd-security-definitions">安全参数的定义与作用</h4>
+    <p>以下参数均无量纲，输入须严格大于 0、小于 1。它们是安全分析中的预算或辅助参数，与实验测得的 QBER、相位误码上界及 LDPC 块失败率不同。输入框中 1e-10 表示 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>10</mn><mn>-10</mn></msup></mrow></math>。</p>
+    <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>符号</th><th>页面参数</th><th>定义与计算作用</th></tr></thead><tbody><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub></mrow></math></td><td>Chernoff 单侧尾概率</td><td>单个单侧统计界的失败预算。分别用于“观测计数 → 期望计数界”和“单光子期望下界 → 当前块实际下界”。数值越小，统计约束通常越保守。</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math></td><td>相位误码统计参数</td><td>用于从另一基的单光子比特错误率推断本基的相位错误率上界。它控制随机抽样估计的安全余量，不是相位误码率本身，也不是探测器误码概率。</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover></mrow></math></td><td>熵辅助参数</td><td>光滑熵推导及链式法则使用的辅助预算。不是可直接观测的错误率，也不能简单当成一个独立物理故障事件的概率；它出现在最终安全修正中。</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>PA</mtext></msub></mrow></math></td><td>隐私放大参数</td><td>通用哈希提取安全密钥时分配的秘密性预算。它控制允许的非理想程度；不是输出／输入长度比例，也不是固定的“保留 20%”。</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></math></td><td>正确性参数</td><td>约束协议接受输出后双方密钥仍不一致的概率。检测出 LDPC 失败并丢弃的块不等同于这种未检出错误，因此它不是 LDPC 块失败率。</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub></mrow></math></td><td>秘密性参数</td><td>描述最终密钥与理想均匀、独立密钥的偏离预算。仅在统一分配模式中按本页所用的安全关系分配。</td></tr>
+<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>total</mtext></msub></mrow></math></td><td>最终总安全参数</td><td>统一分配模式的组合安全预算，按本页两基处理的约定与秘密性、正确性参数联系。独立输入模式不从任意输入值自动推定这个总界。</td></tr></tbody></table></div>
+    <p><strong>独立输入模式：</strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub></mrow></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math> 可以分别设置，数值不要求相等。更小的统计参数通常降低单光子数下界或提高相位误码上界；更小的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>PA</mtext></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></math> 会增加显式安全扣减。此模式没有为任意独立参数组合推导总安全界，因此不报告一个推定的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>total</mtext></msub></mrow></math>。</p>
+    <p>当前页面初始默认值为：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub><mo>=</mo><mn>5</mn><mo>×</mo><msup><mn>10</mn><mn>-8</mn></msup></mrow></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub><mo>=</mo><mover accent="true"><mi>ε</mi><mo>^</mo></mover><mo>=</mo><msup><mn>10</mn><mn>-10</mn></msup></mrow></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ε</mi><mtext>cor</mtext></msub><mo>=</mo><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><msup><mn>2</mn><mn>-32</mn></msup></mrow></mrow></math>。浏览器保存的输入优先，修改后以输入框和导出配置为准。</p>
+    <h4>安全参数自动分配模式</h4><div class="qkd-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>ε</mi><mtext>total</mtext></msub><mo>=</mo><mn>2</mn><mo>(</mo><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>+</mo><msub><mi>ε</mi><mtext>cor</mtext></msub><mo>)</mo></mrow></math></div><div class="qkd-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mover accent="true"><mi>ε</mi><mo>^</mo></mover><mo>+</mo><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>+</mo><mn>4</mn><msqrt><mrow><mn>5</mn><mi>ξ</mi></mrow></msqrt></mrow></math></div>
+    <p>自动模式先由最终总预算求得秘密性预算，再分配熵辅助、隐私放大和统计参数。此时两种统计参数使用同一个 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ξ</mi></mrow></math>；该模式与上面的独立输入模式不同。</p>
+<div class="qkd-equation" aria-label="自动分配使用相同统计参数"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub><mo>=</mo><msub><mi>ξ</mi><mtext>ph</mtext></msub><mo>=</mo><mi>ξ</mi></mrow></mrow></math></div>
 <div class="qkd-equation" aria-label="最终安全参数到秘密性参数的换算"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>total</mtext></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\varepsilon_{\mathrm{sec}}=\frac{\varepsilon_{\mathrm{total}}}{2}-\varepsilon_{\mathrm{cor}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="安全参数默认分配"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mover><mi>ε</mi><mo>^</mo></mover><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>4</mn></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>ξ</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mn>5</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\hat\varepsilon=\frac{\varepsilon_{\mathrm{sec}}}{8},\quad\varepsilon_{\mathrm{PA}}=\frac{\varepsilon_{\mathrm{sec}}}{4},\quad\xi=\frac{(\varepsilon_{\mathrm{sec}}/8)^2}{5}</annotation></semantics></math></div>    <p>未加入光强波动、实测计数输入或额外光源标定失效概率。</p>
     <h4>光路、窗口与探测模型</h4>
 <div class="qkd-equation" aria-label="系统总效率只计一次窗口通过率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>η</mi><mtext>sys</mtext></msub><mo>=</mo><msup><mn>10</mn><mfrac><mrow><mo>−</mo><mi>𝓛</mi></mrow><mn>10</mn></mfrac></msup><msub><mi>η</mi><mtext>Bob</mtext></msub><msub><mi>η</mi><mtext>win</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\eta_{\mathrm{sys}}=10^{-\mathcal L/10}\eta_{\mathrm{Bob}}\eta_{\mathrm{win}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="高斯时间窗通过率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>η</mi><mtext>win</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">erf</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>Δt</mi><mtext>gate</mtext></msub><msqrt><mrow><mi mathvariant="normal">ln</mi><mn>2</mn></mrow></msqrt></mrow><mi mathvariant="normal">FWHM</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\eta_{\mathrm{win}}=\operatorname{erf}\!\left(\frac{\Delta t_{\mathrm{gate}}\sqrt{\ln 2}}{\mathrm{FWHM}}\right)</annotation></semantics></math></div>    <p>自动模式采用上式；手动模式直接使用填写的窗口效率替代上式，不再额外乘一次高斯通过率。Bob 光路效率为接收光学、耦合、滤波和探测效率的乘积。</p>
@@ -711,6 +735,8 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
  #qkd-tool .qkd-results .qkd-card{margin-bottom:0}
 }
 @media(max-width:1000px){#qkd-tool.qkd-expanded{inset:0;border-radius:0;padding:12px}body.qkd-page main.content{width:98%!important}}
+
+#qkd-tool .qkd-symbol-table{table-layout:fixed;width:100%;margin:14px 0;font-size:13px}#qkd-tool .qkd-symbol-table th,#qkd-tool .qkd-symbol-table td{white-space:normal;text-align:left;vertical-align:top;line-height:1.8;overflow-wrap:anywhere;padding:10px 8px}#qkd-tool .qkd-symbol-table th:first-child,#qkd-tool .qkd-symbol-table td:first-child{width:100px;overflow-wrap:normal}#qkd-tool .qkd-symbol-table th:nth-child(2),#qkd-tool .qkd-symbol-table td:nth-child(2){width:25%}#qkd-tool math:not([display="block"]){display:inline math;vertical-align:baseline}#qkd-tool .qkd-method annotation{display:none}
 </style>
 
 <script id="qkd-core">
@@ -793,7 +819,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
     if(securityMode==='independent'){
       hat=p.epsHat;PA=p.epsPA;xiChernoff=p.epsChernoff;xiPhase=p.epsPhase;
     }else{
-      check(Number.isFinite(p.epsSec)&&p.epsSec>0&&p.epsSec<1,'安全参数无效：须满足 ε_total/2 > ε_cor > 0。');
+      check(Number.isFinite(p.epsSec)&&p.epsSec>0&&p.epsSec<1,'安全参数无效：最终总安全参数的一半须大于正确性参数，且两者均须为正。');
       hat=p.epsSec/8;PA=p.epsSec/4;xiChernoff=(p.epsSec/8)**2/5;xiPhase=xiChernoff;
       total=2*(p.epsSec+p.epsCor);
     }
@@ -1001,7 +1027,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
     const independent=$('securityMode').value==='independent';
     $('security-auto').hidden=independent;$('security-independent').hidden=!independent;$('epsTotal').disabled=independent;
     ['epsChernoff','epsPhase','epsHat','epsPA'].forEach(id=>$(id).disabled=!independent);
-    text('security-note',independent?'默认 Chernoff 单侧尾概率为 5e-8，相位统计和熵辅助参数均为 1e-10；正确性与隐私放大均取 2⁻³²。独立参数没有在本页合成为经证明的最终总安全界。':'按最终安全参数自动分配：ε_sec=ε_total/2−ε_cor，ε̂=ε_sec/8，ε_PA=ε_sec/4；Chernoff 与相位统计参数均为 (ε_sec/8)²/5。');
+    $('security-note').innerHTML=independent?'各参数分别输入，具体含义见下方“计算口径与公式”。统计尾概率不是 QBER，隐私放大参数不是密钥保留比例。':'由最终总安全参数自动分配：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>total</mtext></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></mrow></math>；<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac></mrow></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>4</mn></mfrac></mrow></mrow></math>。两种统计参数使用同一预算，详见下方公式。';
   }
   $('securityMode').addEventListener('change',update);
   $('security-defaults').addEventListener('click',()=>{
@@ -1620,7 +1646,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">48.4k</span>
+                        class="white-color">49.3k</span>
             
             
             
