@@ -9,8 +9,9 @@
   
     FREE-SPACE QUANTUM LINK
     从光路参数，到成码率曲线
-    Li2025 有限码长 · SDV 三强度 · X / Z 两基信号态成钥
-    载入 MATLAB 物理/安全参数恢复页面默认修改">
+    大屏工作台载入对照参数恢复页面默认修改参数后自动计算
+  
+  下列数值是仿真示例，请替换为实验标定值。调整参数即可重画曲线；曲线采用">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="renderer" content="webkit|ie-stand|ie-comp">
@@ -54,9 +55,7 @@
 
 
 
-    <link rel="stylesheet" href="/libs/tocbot/tocbot.css">
     <link rel="stylesheet" href="/css/post.css">
-
 
 
 
@@ -389,12 +388,10 @@
 
 
 
-<main class="post-container content">
+<main class="container content">
 
     
-    <div class="row">
-    <div id="main-content" class="col s12 m12 l9">
-        <!-- 文章内容详情 -->
+    <!-- 文章内容详情 -->
  
 <div id="artDetail">
     <div class="card">
@@ -438,7 +435,7 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    10k
+                    9.8k
                 </div>
                 
 
@@ -468,12 +465,11 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <div id="li2025-tool">
+                <div id="qkd-tool">
   <header class="qkd-heading">
     <span class="qkd-eyebrow">FREE-SPACE QUANTUM LINK</span>
     <h2>从光路参数，到成码率曲线</h2>
-    <p>Li2025 有限码长 · SDV 三强度 · X / Z 两基信号态成钥</p>
-    <div class="qkd-actions"><button type="button" id="qkd-preset">载入 MATLAB 物理/安全参数</button><button type="button" id="qkd-reset" class="qkd-quiet">恢复页面默认</button><span id="qkd-storage" class="qkd-muted">修改参数后自动计算</span></div>
+    <div class="qkd-actions"><button type="button" id="qkd-expand" aria-pressed="false">大屏工作台</button><button type="button" id="qkd-preset">载入对照参数</button><button type="button" id="qkd-reset" class="qkd-quiet">恢复页面默认</button><span id="qkd-storage" class="qkd-muted">修改参数后自动计算</span></div>
   </header>
   <div class="qkd-notice">下列数值是仿真示例，请替换为实验标定值。调整参数即可重画曲线；曲线采用当前固定分发配置；可针对当前查看点优化 S/D 光强。</div>
   <div id="qkd-error" role="alert" hidden=""></div>
@@ -547,11 +543,7 @@
       </section>
       <section class="qkd-card">
         <h3><span>03</span> 有限码长与探测参数</h3>
-        <div class="qkd-grid qkd-block-controls">
-          <label>基矢比对后处理批 / bit<input id="qkd-basisBlock" type="number" value="100000" min="1" step="1"></label>
-        </div>
-        <label class="qkd-block-controls">隐私放大块计数口径（X/Z 合计）<select class="browser-default" id="qkd-privacyBasis"><option value="retainedSignal" selected="">信号态 · 匹配基 · 抽样后</option><option value="siftedSignal">信号态 · 匹配基 · 抽样前</option><option value="allRetained">三强度 · 匹配基 · 抽样后</option><option value="allSifted">三强度 · 匹配基 · 抽样前</option></select></label>
-        <p class="qkd-hint" id="qkd-block-note">默认 100k 基矢比对、500k 隐私放大。500k 暂按两基信号态抽样后保留比特合计；基矢比对批大小单独记录，不决定隐私放大的统计块。</p>
+        <p class="qkd-hint">隐私放大输入按 X/Z 两基信号态匹配后、扣除公开抽样的保留比特合计；默认每块 500000 bit。诱骗态和真空态只用于参数估计。</p>
         <div class="qkd-table-wrap"><table class="qkd-result-table"><caption>当前查看点的成钥分块结果</caption><tbody>
           <tr><th scope="row">单个成钥块发送脉冲数</th><td id="qkd-effective-N">—</td></tr>
           <tr><th scope="row">单个成钥块积累时间 / s</th><td id="qkd-block-time">—</td></tr>
@@ -599,20 +591,20 @@
     <div class="qkd-results">
       <section class="qkd-card qkd-chart-card">
         <div class="qkd-chart-title"><div><span class="qkd-eyebrow">SECRET KEY RATE</span><h3>成码率曲线</h3></div><span id="qkd-status" role="status">正在计算</span></div>
-        <div class="qkd-grid qkd-chart-options">
+        <div class="qkd-metrics" aria-live="polite">
+          <div class="qkd-main-metric"><span>当前成码率</span><strong id="qkd-rate">—</strong><small id="qkd-per-pulse">—</small></div>
+          <div><span>每块输出密钥长度</span><strong id="qkd-key">—</strong><small>bit / block</small></div>
+          <div><span>实际信道衰减</span><strong id="qkd-channel">—</strong><small id="qkd-compare-rate">固定配置仿真</small></div>
+        </div>
+        <details class="qkd-chart-settings"><summary>曲线坐标与范围</summary><div class="qkd-grid qkd-chart-options">
           <label>横轴<select class="browser-default" id="qkd-axis"><option value="loss">信道衰减 𝓛 / dB</option><option value="distance" selected="">通信距离 L / km</option></select></label>
           <label>纵轴<select class="browser-default" id="qkd-unit"><option value="Hz">R / (bit·s⁻¹)</option><option value="pulse">r / (bit·pulse⁻¹)</option></select></label>
         </div>
         <div class="qkd-grid qkd-range"><label>起点<input id="qkd-start" type="number" value="0" min="0" step="any"></label><label>终点<input id="qkd-end" type="number" value="30" min="0" step="any"></label><label>步长<input id="qkd-step" type="number" value="1" min="0" step="any"></label></div>
-        <p id="qkd-axis-note" class="qkd-hint">信道衰减不包含 Bob 效率和时间窗损耗。</p>
-        <div class="qkd-plot" id="qkd-plot"><svg id="qkd-chart" viewBox="0 0 900 430" role="img" aria-label="Li2025 成码率曲线"></svg><div id="qkd-tooltip" hidden=""></div></div>
+        </details><p id="qkd-axis-note" class="qkd-hint">信道衰减不包含 Bob 效率和时间窗损耗。</p>
+        <div class="qkd-plot" id="qkd-plot"><svg id="qkd-chart" viewBox="0 0 900 430" role="img" aria-label="有限码长成码率曲线"></svg><div id="qkd-tooltip" hidden=""></div></div>
         <p class="qkd-hint">纵轴为对数。悬停查看采样点，点击曲线可选点；底部 × 表示未得到正密钥，不把零值替换成正数。</p>
         <div class="qkd-point-control"><label>当前查看点<input id="qkd-current" type="number" value="7" min="0" step="any"></label><input id="qkd-slider" aria-label="当前查看点滑块" type="range" min="0" max="30" step="0.01" value="7"></div>
-        <div class="qkd-metrics" aria-live="polite">
-          <div class="qkd-main-metric"><span>当前成码率</span><strong id="qkd-rate">—</strong><small id="qkd-per-pulse">—</small></div>
-          <div><span>每块密钥长度</span><strong id="qkd-key">—</strong><small>bit / block</small></div>
-          <div><span>实际信道衰减</span><strong id="qkd-channel">—</strong><small id="qkd-compare-rate">固定配置仿真</small></div>
-        </div>
         <section class="qkd-optimizer" aria-labelledby="qkd-opt-title">
           <h4 id="qkd-opt-title">当前点 S / D 光强优化</h4>
           <p class="qkd-hint">只搜索信号 S 与诱骗 D 的平均光子数；真空 V、发送概率、抽样比例及其余参数固定。应用后整条曲线使用同一组 S/D，不逐点优化。</p>
@@ -647,18 +639,18 @@
   </div>
   <details class="qkd-card qkd-utilities"><summary>功率与透射率单位转换器</summary><p class="qkd-hint">同色栏目是同一物理量的两种表示，可修改任意一侧进行换算。</p><div class="qkd-grid"><label class="qkd-quantity-control" data-quantity="power">功率 / W<input id="qkd-watts" type="number" value="1" min="0" step="any"></label><label class="qkd-quantity-control" data-quantity="power">功率 / dBm<input id="qkd-dbm" type="number" value="30" step="any"></label><label class="qkd-quantity-control" data-quantity="space">透射率<input id="qkd-transmission" type="number" value="0.01" min="0" max="1" step="any"></label><label class="qkd-quantity-control" data-quantity="space">透射率 / dB（非正数）<input id="qkd-transmissionDb" type="number" value="-20" max="0" step="any"></label></div></details>
   <details class="qkd-card qkd-method"><summary>计算口径与公式</summary>
-    <p>有限码长流程对应当前 <code>Decoy_Li2025_corefunc.m</code> 的固定光强仿真：探测计数 → 扣除公开样本 → 保留计数的期望计数 Chernoff 界 → 信号态单光子期望下界 → 当前有限块实际下界 → X/Z 交叉估计相位误码 → 两基信号态成钥。诱骗态和真空态用于估计，不直接加入原始密钥。</p>
+    <p>固定光强的有限码长计算流程：探测计数 → 扣除公开样本 → 保留计数的期望计数 Chernoff 界 → 信号态单光子期望下界 → 当前有限块实际下界 → X/Z 交叉估计相位误码 → 两基信号态成钥。诱骗态和真空态用于估计，不直接加入原始密钥。</p>
     <h4>当前点 S / D 光强优化</h4>
-    <p>搜索直接调用本页同一有限码长成码函数，固定真空态光强、发送概率和其余实验参数。采用粗搜索与多起点局部细化，每次最多评估 500 组，搜索时间预算约 1.5 秒，并分批让出浏览器执行时间。始终包含原配置，返回结果不低于原配置的整数密钥长度；未找到正密钥时不提供可应用的光强。结果是在指定范围与预算内找到的较优解，不保证全局最优。</p>
+    <p>搜索直接调用本页同一有限码长成码函数，固定真空态光强、发送概率和其余实验参数。采用粗搜索与多起点局部细化，每次最多评估 500 组，搜索时间预算约 1.5 秒，并分批让出浏览器执行时间。始终包含原配置，返回结果的每秒成码率不低于原配置；未找到正密钥时不提供可应用的光强。结果是在指定范围与预算内找到的较优解，不保证全局最优。</p>
     <h4>公开抽样与保留计数</h4>
     <div class="qkd-equation" aria-label="均匀公开抽样后的计数"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>n</mi><mtext>keep</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><msub><mi>n</mi><mtext>det</mtext></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>m</mi><mtext>keep</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><msub><mi>m</mi><mtext>det</mtext></msub></mrow></math></div>
-    <p>其中 s 为输入百分数除以 100，n 和 m 分别是各基、各强度的探测计数与错误计数。使用保留数据重新计算 Chernoff 界、单光子界、相位误码界和纠错泄露；不在最终密钥长度上再乘保留比例。抽样发生在探测之后，探测器负载、死时间修正及实际发送量 N 均不变，成码率仍按完整发送时长 N/f 归一化。这里使用均匀随机抽样的模型均值，未模拟抽样 QBER 选择 LDPC 矩阵的过程。0% 时恢复未扣除公开样本的原核心计算。</p>
+    <p>其中 s 为输入百分数除以 100，n 和 m 分别是各基、各强度的探测计数与错误计数。使用保留数据重新计算 Chernoff 界、单光子界、相位误码界和纠错泄露；不在最终密钥长度上再乘保留比例。抽样发生在探测之后，不改变探测器负载和死时间修正。固定保留块大小时，抽样比例会影响凑齐整块所需的发送量与时间，成码率按完整积累时长归一化。这里使用均匀随机抽样的模型均值，未模拟抽样 QBER 选择 LDPC 矩阵的过程。0% 表示不公开抽样。</p>
     <h4>密钥长度与成码率</h4>
-<div class="qkd-equation" aria-label="有限码长密钥表达式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>B</mi><mo>∈</mo><mo>{</mo><mi>X</mi><mo>,</mo><mi>Z</mi><mo>}</mo></mrow></munder><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">h</mi><mrow><mo>(</mo><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow><mo>−</mo><msub><mi>λ</mi><mtext>EC</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\ell_{\mathrm{raw}}=\sum_{B\in\{X,Z\}}n_{B,1}^{L}[1-h(\phi_B^{U})]-\lambda_{\mathrm{EC}}-\Delta_{\mathrm{sec}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="最终非负整数密钥长度"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>ℓ</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mo>⌊</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub><mo>,</mo><msub><mi>ℓ</mi><mtext>raw</mtext></msub></mrow><mo>)</mo></mrow></mrow><mo>⌋</mo></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\ell=\max\{0,\lfloor\min(n_{X,S}+n_{Z,S},\ell_{\mathrm{raw}})\rfloor\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="每脉冲成码率与每秒成码率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mi>ℓ</mi><mi>N</mi></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mi>ℓ</mi></mrow><mi>N</mi></mfrac></mrow></mrow><annotation encoding="application/x-tex">r=\frac{\ell}{N},\qquad R=\frac{f\ell}{N}</annotation></semantics></math></div>    <p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup></mrow><annotation encoding="application/x-tex">n_{B,1}^{L}</annotation></semantics></math> 是扣除公开样本后，本基信号态单光子实际计数下界，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow><annotation encoding="application/x-tex">\phi_B^{U}</annotation></semantics></math> 是相位误码率上界；<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> 的单位是 bit/pulse，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> 的单位是 bit/s。单光子错误数上界使用本基信号态总错误数，沿用式 (16)。</p>
+<div class="qkd-equation" aria-label="有限码长密钥表达式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>B</mi><mo>∈</mo><mo>{</mo><mi>X</mi><mo>,</mo><mi>Z</mi><mo>}</mo></mrow></munder><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">h</mi><mrow><mo>(</mo><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow><mo>−</mo><msub><mi>λ</mi><mtext>EC</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\ell_{\mathrm{raw}}=\sum_{B\in\{X,Z\}}n_{B,1}^{L}[1-h(\phi_B^{U})]-\lambda_{\mathrm{EC}}-\Delta_{\mathrm{sec}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="最终非负整数密钥长度"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>ℓ</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mo>⌊</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub><mo>,</mo><msub><mi>ℓ</mi><mtext>raw</mtext></msub></mrow><mo>)</mo></mrow></mrow><mo>⌋</mo></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\ell=\max\{0,\lfloor\min(n_{X,S}+n_{Z,S},\ell_{\mathrm{raw}})\rfloor\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="每脉冲成码率与每秒成码率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mi>ℓ</mi><mi>N</mi></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mi>ℓ</mi></mrow><mi>N</mi></mfrac></mrow></mrow><annotation encoding="application/x-tex">r=\frac{\ell}{N},\qquad R=\frac{f\ell}{N}</annotation></semantics></math></div>    <p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup></mrow><annotation encoding="application/x-tex">n_{B,1}^{L}</annotation></semantics></math> 是扣除公开样本后，本基信号态单光子实际计数下界，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow><annotation encoding="application/x-tex">\phi_B^{U}</annotation></semantics></math> 是相位误码率上界；<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> 的单位是 bit/pulse，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> 的单位是 bit/s。单光子错误数上界使用本基信号态总错误数。</p>
 <div class="qkd-equation" aria-label="密钥长度安全修正项"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>2</mn><msub><mi>ε</mi><mtext>cor</mtext></msub></mfrac></mrow><mo>+</mo><mn>4</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt><msub><mi>ε</mi><mtext>PA</mtext></msub><mover><mi>ε</mi><mo>^</mo></mover></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}</annotation></semantics></math></div>    <h4>分块与积累时间</h4>
-    <p>页面默认基矢比对批大小为 100,000 条，隐私放大输入块为 500,000 bit。500k 默认指 X/Z 两基信号态匹配并扣除公开抽样后的保留比特合计，不是发送脉冲数，也不是最终输出密钥长度；可切换计数口径。诱骗态与真空态统计取自同一积累时段。每个距离点分别计算一次完整块的有限码长界及安全修正。</p>
+    <p>隐私放大输入块默认 500000 bit，固定为 X/Z 两基信号态匹配并扣除公开抽样后的保留比特合计。诱骗态和真空态统计取自同一积累时段，不加入隐私放大输入。每个扫描点分别计算完整块的有限码长界和安全修正。</p>
     <div class="qkd-equation" aria-label="固定隐私放大块积累时间"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mtext>block</mtext></msub><mo>=</mo><mfrac><msub><mi>M</mi><mtext>PA</mtext></msub><msub><mi>C</mi><mtext>target</mtext></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>N</mi><mtext>block</mtext></msub><mo>=</mo><mi>f</mi><msub><mi>T</mi><mtext>block</mtext></msub><mo>,</mo><mspace width="1em"></mspace><mi>R</mi><mo>=</mo><mfrac><mi>ℓ</mi><msub><mi>T</mi><mtext>block</mtext></msub></mfrac></mrow></math></div>
-    <p>M_PA 是所选口径的目标计数，C_target 是该口径的每秒计数。默认 C_target=(1−s)(C_X,S+C_Z,S)，因此每块保留信号计数合计恰为 500k。计数与时间采用模型期望值，不逐脉冲模拟随机到达或整批缓冲；这是固定块大小的链路规划估算。未加入基矢比对/纠错/隐私放大的计算延迟、整批等待或认证通信开销。Li2025 的“Laser-communication-based key distillation”步骤 (2) 先公开抽样 10%，步骤 (3) 对每 100k 筛选密钥进行 LDPC 编码；Extended Data Table 3 将 R_PA 定义为每次隐私放大处理的筛选密钥数。论文及 keyComm.c 未明确 500k 是否包含诱骗态计数；本页默认信号态口径是根据成钥公式作的实现推定，可切换为三强度抽样后合计。发送脉冲数 N 不再作为输入，而是由当前计数率和目标块大小自动计算；载入 MATLAB 参数只同步物理与安全参数，不恢复其固定发送量设置。100k 不是独立安全估计块；同口径、无丢包时 500k 对应五个 100k 处理批。keyComm.c 的 New/New2 函数没有设定这两个块长，也不在内部执行公开抽样。曲线按积累满一个完整块后的平均 bit/s 计算，不限制可通信时长；短时实验未满 500k 的尾块舍弃损失未纳入。各块安全参数按单块解释，多块总安全性须另行组合。</p>
+    <p>M_PA 为隐私放大输入块大小，C_target=(1−s)(C_X,S+C_Z,S) 为保留信号比特的每秒计数。发送脉冲数 N 与积累时间自动计算。纠错成功后保留数据长度不因公开校验信息而直接缩短；整块纠错泄露量在最终输出长度公式中统一扣除。当前曲线假设纠错成功，不模拟 LDPC 失败、处理和通信等待、认证开销及实验结束时不足整块的数据舍弃。各安全参数按单个成钥块解释。</p>
     <h4>独立统计参数（页面默认）</h4>
     <p>默认数值对齐 keyComm.c：sConfidence=1e-7，因此 Chernoff 单侧尾概率为 5e-8；相位统计参数为 epsilonx=1e-10，熵辅助参数也按其末项 epsilonx 取 1e-10；ε_cor 与 ε_PA 均为 2⁻³²。Chernoff 参数分别用于观测到期望界及期望到实际界；相位统计参数只用于相位误码上界。独立模式不套用下面的统一参数分配，也不报告推定的最终总安全参数。</p>
     <p>这里对齐参数取值，不复制 C 文件中的公式差异：本页安全扣减分母仍为 √2·ε_PA·ε̂，C 文件使用 2√2·ε_PA·epsilonx。相同辅助参数下，仅此差异使本页多扣 4 bit；C 中的 X/Z 配对及其他实现差异仍需分别核对。</p>
@@ -668,44 +660,61 @@
 <div class="qkd-equation" aria-label="系统总效率只计一次窗口通过率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>η</mi><mtext>sys</mtext></msub><mo>=</mo><msup><mn>10</mn><mfrac><mrow><mo>−</mo><mi>𝓛</mi></mrow><mn>10</mn></mfrac></msup><msub><mi>η</mi><mtext>Bob</mtext></msub><msub><mi>η</mi><mtext>win</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\eta_{\mathrm{sys}}=10^{-\mathcal L/10}\eta_{\mathrm{Bob}}\eta_{\mathrm{win}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="高斯时间窗通过率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>η</mi><mtext>win</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">erf</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>Δt</mi><mtext>gate</mtext></msub><msqrt><mrow><mi mathvariant="normal">ln</mi><mn>2</mn></mrow></msqrt></mrow><mi mathvariant="normal">FWHM</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\eta_{\mathrm{win}}=\operatorname{erf}\!\left(\frac{\Delta t_{\mathrm{gate}}\sqrt{\ln 2}}{\mathrm{FWHM}}\right)</annotation></semantics></math></div>    <p>自动模式采用上式；手动模式直接使用填写的窗口效率替代上式，不再额外乘一次高斯通过率。Bob 光路效率为接收光学、耦合、滤波和探测效率的乘积。</p>
 <div class="qkd-equation" aria-label="每基平均单通道暗计数概率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>p</mi><mtext>dc,B</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>d</mi><mtext>B0</mtext></msub><mo>+</mo><msub><mi>d</mi><mtext>B1</mtext></msub></mrow><mn>2</mn></mfrac><msub><mi>Δt</mi><mtext>gate</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">p_{\mathrm{dc},B}=\frac{d_{B0}+d_{B1}}2\Delta t_{\mathrm{gate}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="死时间修正前的匹配基探测概率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>D</mi><mtext>B,k</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>B</mtext></msub><msub><mi>p</mi><mi>k</mi></msub><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>p</mi><mtext>dc,B</mtext></msub></mrow><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>η</mi><mtext>sys</mtext></msub><mi>k</mi></mrow></msup></mrow><mo>]</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">D_{B,k}=P_Bp_k[1-(1-2p_{\mathrm{dc},B})e^{-\eta_{\mathrm{sys}}k}]</annotation></semantics></math></div><div class="qkd-equation" aria-label="每基有效屏蔽时间修正"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>C</mi><mtext>dt,B</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>f</mi><msub><mi>t</mi><mtext>mask</mtext></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>p</mi><mtext>ap</mtext></msub></mrow><mo>)</mo></mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>D</mi><mtext>B,k</mtext></msub></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">C_{\mathrm{dt},B}=\frac1{1+ft_{\mathrm{mask}}(1+p_{\mathrm{ap}})\sum_kD_{B,k}}</annotation></semantics></math></div>    <p>后脉冲额外点击为 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><msub><mi>p</mi><mtext>ap</mtext></msub><msub><mi>D</mi><mtext>B,k</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">p_{\mathrm{ap}}D_{B,k}</annotation></semantics></math>，其中一半计为错误。该屏蔽模型用于链路规划，未逐通道模拟 TDC 时序。</p>
     <h4>空间收光与 A—B 镜间损耗</h4>
-<div class="qkd-equation" aria-label="光斑直径与几何收光"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>d</mi><mtext>spot</mtext></msub><mo>=</mo><msub><mi>D</mi><mtext>t</mtext></msub><mo>+</mo><mn>2</mn><mi>θ</mi><msub><mi>L</mi><mtext>m</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>η</mi><mtext>geo</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>D</mi><mtext>r</mtext></msub><msub><mi>d</mi><mtext>spot</mtext></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">d_{\mathrm{spot}}=D_t+2\theta L_{\mathrm m},\qquad\eta_{\mathrm{geo}}=\min\left\{1,\left(\frac{D_r}{d_{\mathrm{spot}}}\right)^2\right\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="大气损耗与镜间透射率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>L</mi><mtext>atm,dB</mtext></msub><mo>=</mo><mo>−</mo><msub><mi>α</mi><mtext>atm</mtext></msub><msub><mi>L</mi><mtext>km</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>η</mi><mtext>AB</mtext></msub><mo>=</mo><msub><mi>η</mi><mtext>geo</mtext></msub><msup><mn>10</mn><mfrac><msub><mi>L</mi><mtext>atm,dB</mtext></msub><mn>10</mn></mfrac></msup></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{atm,dB}}=-\alpha_{\mathrm{atm}}L_{\mathrm{km}},\qquad\eta_{\mathrm{AB}}=\eta_{\mathrm{geo}}10^{L_{\mathrm{atm,dB}}/10}</annotation></semantics></math></div><div class="qkd-equation" aria-label="镜间负dB值与全信道非负衰减"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>L</mi><mtext>AB,dB</mtext></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><msub><mi>η</mi><mtext>AB</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><mi>𝓛</mi><mo>=</mo><mo>−</mo><msub><mi>L</mi><mtext>AB,dB</mtext></msub><mo>+</mo><msub><mi>𝓛</mi><mtext>extra</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{AB,dB}}=10\log_{10}\eta_{\mathrm{AB}},\qquad\mathcal L=-L_{\mathrm{AB,dB}}+\mathcal L_{\mathrm{extra}}</annotation></semantics></math></div>    <p>发散半角 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 用 rad；几何收光中的 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>m</mtext></msub></mrow><annotation encoding="application/x-tex">L_{mathrm m}</annotation></semantics></math> 用 m，大气衰减中的 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>km</mtext></msub></mrow><annotation encoding="application/x-tex">L_{mathrm{km}}</annotation></semantics></math> 用 km。单点表格保留原工具的非正 dB 表示，曲线横轴采用非负的衰减量。</p>
-    <p>参考：<a href="https://doi.org/10.1038/s41586-025-08739-z" target="_blank" rel="noopener">Li et al., Microsatellite-based real-time quantum key distribution, Nature (2025)</a>。本页与 MATLAB 的一致性检验属于软件计算验证，不代表复现论文实验数据。</p>
+<div class="qkd-equation" aria-label="光斑直径与几何收光"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>d</mi><mtext>spot</mtext></msub><mo>=</mo><msub><mi>D</mi><mtext>t</mtext></msub><mo>+</mo><mn>2</mn><mi>θ</mi><msub><mi>L</mi><mtext>m</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>η</mi><mtext>geo</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>D</mi><mtext>r</mtext></msub><msub><mi>d</mi><mtext>spot</mtext></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">d_{\mathrm{spot}}=D_t+2\theta L_{\mathrm m},\qquad\eta_{\mathrm{geo}}=\min\left\{1,\left(\frac{D_r}{d_{\mathrm{spot}}}\right)^2\right\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="大气损耗与镜间透射率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>L</mi><mtext>atm,dB</mtext></msub><mo>=</mo><mo>−</mo><msub><mi>α</mi><mtext>atm</mtext></msub><msub><mi>L</mi><mtext>km</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>η</mi><mtext>AB</mtext></msub><mo>=</mo><msub><mi>η</mi><mtext>geo</mtext></msub><msup><mn>10</mn><mfrac><msub><mi>L</mi><mtext>atm,dB</mtext></msub><mn>10</mn></mfrac></msup></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{atm,dB}}=-\alpha_{\mathrm{atm}}L_{\mathrm{km}},\qquad\eta_{\mathrm{AB}}=\eta_{\mathrm{geo}}10^{L_{\mathrm{atm,dB}}/10}</annotation></semantics></math></div><div class="qkd-equation" aria-label="镜间负dB值与全信道非负衰减"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>L</mi><mtext>AB,dB</mtext></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><msub><mi>η</mi><mtext>AB</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><mi>𝓛</mi><mo>=</mo><mo>−</mo><msub><mi>L</mi><mtext>AB,dB</mtext></msub><mo>+</mo><msub><mi>𝓛</mi><mtext>extra</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{AB,dB}}=10\log_{10}\eta_{\mathrm{AB}},\qquad\mathcal L=-L_{\mathrm{AB,dB}}+\mathcal L_{\mathrm{extra}}</annotation></semantics></math></div>    <p>发散半角 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 用 rad；几何收光中的 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>m</mtext></msub></mrow><annotation encoding="application/x-tex">L_{\mathrm m}</annotation></semantics></math> 用 m，大气衰减中的 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>km</mtext></msub></mrow><annotation encoding="application/x-tex">L_{\mathrm{km}}</annotation></semantics></math> 用 km。单点表格保留原工具的非正 dB 表示，曲线横轴采用非负的衰减量。</p>
   </details>
   <noscript>请启用 JavaScript，以计算有限码长成码率并绘制曲线。</noscript>
 </div>
 
 <style>
-#li2025-tool{--qkd-blue:#1865bc;--qkd-text:#23334a;--qkd-muted:#607087;--qkd-line:#dce4ee;--qkd-bg:#f5f8fc;color:var(--qkd-text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;margin:20px 0;text-align:left}
-#li2025-tool *{box-sizing:border-box}#li2025-tool [hidden]{display:none!important}#li2025-tool h2,#li2025-tool h3,#li2025-tool p{margin:0}#li2025-tool h2{font-size:clamp(23px,3vw,32px);font-weight:750;line-height:1.4;margin:8px 0}#li2025-tool h3{font-size:17px;font-weight:700;margin-bottom:18px}#li2025-tool .qkd-heading{padding:8px 0 24px}#li2025-tool .qkd-heading p{color:var(--qkd-muted);margin-bottom:16px}#li2025-tool .qkd-eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--qkd-blue)}#li2025-tool .qkd-notice{background:#eef5ff;border-left:3px solid var(--qkd-blue);padding:12px 16px;margin-bottom:20px;border-radius:4px;color:#3f5878}#li2025-tool .qkd-workbench{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(340px,1.3fr);gap:18px;align-items:start}#li2025-tool .qkd-card{background:#fff;border:1px solid var(--qkd-line);border-radius:12px;padding:20px;margin:0 0 18px;box-shadow:0 4px 18px #19395c05}#li2025-tool h3>span{font-size:11px;color:var(--qkd-blue);margin-right:8px;font-variant-numeric:tabular-nums}#li2025-tool .qkd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#li2025-tool label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:500;color:var(--qkd-muted)}#li2025-tool input:not([type=range]),#li2025-tool select{display:block;width:100%;height:38px;min-width:0;margin:0;padding:6px 9px;border:1px solid #cbd6e4;border-radius:6px;background:#fff;color:var(--qkd-text);font:14px/1.3 inherit;box-shadow:none;appearance:auto;-webkit-appearance:auto;outline:none;font-variant-numeric:tabular-nums}#li2025-tool select{font-family:inherit;font-size:13px}#li2025-tool input:focus,#li2025-tool select:focus{border-color:var(--qkd-blue);box-shadow:0 0 0 3px #1865bc18}#li2025-tool input:invalid{border-color:#b66d66}#li2025-tool .qkd-intensities{display:grid;grid-template-columns:.65fr 1.1fr 1fr;gap:9px;align-items:center;margin-top:18px}#li2025-tool .qkd-intensities>span{font-size:11px;color:var(--qkd-muted)}#li2025-tool .qkd-intensities strong{font-size:12px}#li2025-tool .qkd-intensities output{background:var(--qkd-bg);padding:7px 9px;border-radius:6px;font-variant-numeric:tabular-nums}#li2025-tool .qkd-hint{font-size:11px;line-height:1.75;color:var(--qkd-muted);margin:12px 0}#li2025-tool .qkd-inline{display:flex;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}#li2025-tool .qkd-inline output,#li2025-tool .qkd-inline strong{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}#li2025-tool details{margin-top:15px;border-top:1px solid var(--qkd-line);padding-top:12px}#li2025-tool details.qkd-card{border:1px solid var(--qkd-line);margin-top:0}#li2025-tool summary{cursor:pointer;color:var(--qkd-blue);font-weight:600;font-size:12px;padding:4px 0;list-style:revert;display:list-item}#li2025-tool details[open]>summary{margin-bottom:14px}#li2025-tool .qkd-chart-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}#li2025-tool .qkd-chart-title h3{margin:4px 0 0;font-size:21px}#li2025-tool #qkd-status{font-size:11px;padding:5px 8px;border-radius:6px;background:#eef5ff;color:#225d9d;white-space:nowrap}#li2025-tool .qkd-range{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}#li2025-tool .qkd-plot{position:relative;width:100%;margin:16px 0 4px;touch-action:pan-y}#li2025-tool #qkd-chart{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair}#li2025-tool #qkd-tooltip{position:absolute;top:12px;left:80px;z-index:2;max-width:calc(100% - 100px);pointer-events:none;background:#172e48f2;color:#fff;box-shadow:0 5px 16px #172e4825;padding:9px 12px;border-radius:7px;font-size:12px;white-space:pre-line;font-variant-numeric:tabular-nums}#li2025-tool .qkd-point-control{display:flex;align-items:center;gap:18px;margin-top:18px}#li2025-tool .qkd-point-control label{width:115px;flex-shrink:0}#li2025-tool input[type=range]{width:100%;height:24px;accent-color:var(--qkd-blue);cursor:pointer}#li2025-tool .qkd-metrics{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin:18px 0;background:var(--qkd-bg);padding:14px;border-radius:8px}#li2025-tool .qkd-metrics>div{min-width:0;display:flex;flex-direction:column;gap:4px}#li2025-tool .qkd-metrics span,#li2025-tool .qkd-metrics small{font-size:10px;color:var(--qkd-muted)}#li2025-tool .qkd-metrics strong{font-size:16px;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#li2025-tool .qkd-main-metric strong{font-size:22px;color:var(--qkd-blue);line-height:1.5}#li2025-tool .qkd-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#li2025-tool button{position:static;display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;min-height:34px;margin:0;border:1px solid var(--qkd-blue);border-radius:6px;padding:7px 11px;background:var(--qkd-blue);color:white;font:500 11px/1.4 inherit;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none}#li2025-tool button:hover{filter:brightness(.95)}#li2025-tool button:focus-visible{outline:3px solid #1865bc44;outline-offset:2px}#li2025-tool button.qkd-quiet{background:white;color:var(--qkd-blue);border-color:var(--qkd-line)}#li2025-tool button:disabled{opacity:.45;cursor:default}#li2025-tool .qkd-muted{font-size:11px;color:var(--qkd-muted)}#li2025-tool .qkd-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--qkd-muted);font-size:10px}#li2025-tool .qkd-legend i{display:inline-block;width:15px;height:2px;background:var(--qkd-blue);margin-right:5px;vertical-align:middle}#li2025-tool #qkd-comparison-legend i{background:#dc8534}#li2025-tool #qkd-performance{margin-left:auto}#li2025-tool #qkd-error{background:#fff0ed;border:1px solid #e2aaa2;color:#903d31;border-radius:8px;padding:12px 16px;margin-bottom:18px}#li2025-tool .qkd-table-wrap{overflow-x:auto}#li2025-tool table{width:100%;border-collapse:collapse;table-layout:auto;margin:0;display:table;font-size:11px}#li2025-tool th,#li2025-tool td{padding:8px 5px;border:0;border-bottom:1px solid var(--qkd-line);text-align:right;white-space:nowrap;width:auto}#li2025-tool th:first-child,#li2025-tool td:first-child{text-align:left}#li2025-tool .qkd-method p{font-size:12px;margin:10px 0;color:var(--qkd-muted)}#li2025-tool code{white-space:normal;overflow-wrap:anywhere;background:#eff3f8;color:#24415f;font-size:11px;padding:2px 4px}#li2025-tool a{color:var(--qkd-blue)}
-#li2025-tool select{display:block!important;visibility:visible!important;opacity:1!important}#li2025-tool input:not([type=range]),#li2025-tool button{font-family:inherit}#li2025-tool input:invalid{border-color:#cbd6e4}
+#qkd-tool{--qkd-blue:#1865bc;--qkd-text:#23334a;--qkd-muted:#607087;--qkd-line:#dce4ee;--qkd-bg:#f5f8fc;color:var(--qkd-text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;margin:20px 0;text-align:left}
+#qkd-tool *{box-sizing:border-box}#qkd-tool [hidden]{display:none!important}#qkd-tool h2,#qkd-tool h3,#qkd-tool p{margin:0}#qkd-tool h2{font-size:clamp(23px,3vw,32px);font-weight:750;line-height:1.4;margin:8px 0}#qkd-tool h3{font-size:17px;font-weight:700;margin-bottom:18px}#qkd-tool .qkd-heading{padding:8px 0 24px}#qkd-tool .qkd-heading p{color:var(--qkd-muted);margin-bottom:16px}#qkd-tool .qkd-eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:700;color:var(--qkd-blue)}#qkd-tool .qkd-notice{background:#eef5ff;border-left:3px solid var(--qkd-blue);padding:12px 16px;margin-bottom:20px;border-radius:4px;color:#3f5878}#qkd-tool .qkd-workbench{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(340px,1.3fr);gap:18px;align-items:start}#qkd-tool .qkd-card{background:#fff;border:1px solid var(--qkd-line);border-radius:12px;padding:20px;margin:0 0 18px;box-shadow:0 4px 18px #19395c05}#qkd-tool h3>span{font-size:11px;color:var(--qkd-blue);margin-right:8px;font-variant-numeric:tabular-nums}#qkd-tool .qkd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#qkd-tool label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:500;color:var(--qkd-muted)}#qkd-tool input:not([type=range]),#qkd-tool select{display:block;width:100%;height:38px;min-width:0;margin:0;padding:6px 9px;border:1px solid #cbd6e4;border-radius:6px;background:#fff;color:var(--qkd-text);font:14px/1.3 inherit;box-shadow:none;appearance:auto;-webkit-appearance:auto;outline:none;font-variant-numeric:tabular-nums}#qkd-tool select{font-family:inherit;font-size:13px}#qkd-tool input:focus,#qkd-tool select:focus{border-color:var(--qkd-blue);box-shadow:0 0 0 3px #1865bc18}#qkd-tool input:invalid{border-color:#b66d66}#qkd-tool .qkd-intensities{display:grid;grid-template-columns:.65fr 1.1fr 1fr;gap:9px;align-items:center;margin-top:18px}#qkd-tool .qkd-intensities>span{font-size:11px;color:var(--qkd-muted)}#qkd-tool .qkd-intensities strong{font-size:12px}#qkd-tool .qkd-intensities output{background:var(--qkd-bg);padding:7px 9px;border-radius:6px;font-variant-numeric:tabular-nums}#qkd-tool .qkd-hint{font-size:11px;line-height:1.75;color:var(--qkd-muted);margin:12px 0}#qkd-tool .qkd-inline{display:flex;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px}#qkd-tool .qkd-inline output,#qkd-tool .qkd-inline strong{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}#qkd-tool details{margin-top:15px;border-top:1px solid var(--qkd-line);padding-top:12px}#qkd-tool details.qkd-card{border:1px solid var(--qkd-line);margin-top:0}#qkd-tool summary{cursor:pointer;color:var(--qkd-blue);font-weight:600;font-size:12px;padding:4px 0;list-style:revert;display:list-item}#qkd-tool details[open]>summary{margin-bottom:14px}#qkd-tool .qkd-chart-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}#qkd-tool .qkd-chart-title h3{margin:4px 0 0;font-size:21px}#qkd-tool #qkd-status{font-size:11px;padding:5px 8px;border-radius:6px;background:#eef5ff;color:#225d9d;white-space:nowrap}#qkd-tool .qkd-range{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}#qkd-tool .qkd-plot{position:relative;width:100%;margin:16px 0 4px;touch-action:pan-y}#qkd-tool #qkd-chart{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair}#qkd-tool #qkd-tooltip{position:absolute;top:12px;left:80px;z-index:2;max-width:calc(100% - 100px);pointer-events:none;background:#172e48f2;color:#fff;box-shadow:0 5px 16px #172e4825;padding:9px 12px;border-radius:7px;font-size:12px;white-space:pre-line;font-variant-numeric:tabular-nums}#qkd-tool .qkd-point-control{display:flex;align-items:center;gap:18px;margin-top:18px}#qkd-tool .qkd-point-control label{width:115px;flex-shrink:0}#qkd-tool input[type=range]{width:100%;height:24px;accent-color:var(--qkd-blue);cursor:pointer}#qkd-tool .qkd-metrics{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin:18px 0;background:var(--qkd-bg);padding:14px;border-radius:8px}#qkd-tool .qkd-metrics>div{min-width:0;display:flex;flex-direction:column;gap:4px}#qkd-tool .qkd-metrics span,#qkd-tool .qkd-metrics small{font-size:10px;color:var(--qkd-muted)}#qkd-tool .qkd-metrics strong{font-size:16px;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#qkd-tool .qkd-main-metric strong{font-size:22px;color:var(--qkd-blue);line-height:1.5}#qkd-tool .qkd-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#qkd-tool button{position:static;display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;min-height:34px;margin:0;border:1px solid var(--qkd-blue);border-radius:6px;padding:7px 11px;background:var(--qkd-blue);color:white;font:500 11px/1.4 inherit;letter-spacing:0;text-transform:none;cursor:pointer;box-shadow:none}#qkd-tool button:hover{filter:brightness(.95)}#qkd-tool button:focus-visible{outline:3px solid #1865bc44;outline-offset:2px}#qkd-tool button.qkd-quiet{background:white;color:var(--qkd-blue);border-color:var(--qkd-line)}#qkd-tool button:disabled{opacity:.45;cursor:default}#qkd-tool .qkd-muted{font-size:11px;color:var(--qkd-muted)}#qkd-tool .qkd-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--qkd-muted);font-size:10px}#qkd-tool .qkd-legend i{display:inline-block;width:15px;height:2px;background:var(--qkd-blue);margin-right:5px;vertical-align:middle}#qkd-tool #qkd-comparison-legend i{background:#dc8534}#qkd-tool #qkd-performance{margin-left:auto}#qkd-tool #qkd-error{background:#fff0ed;border:1px solid #e2aaa2;color:#903d31;border-radius:8px;padding:12px 16px;margin-bottom:18px}#qkd-tool .qkd-table-wrap{overflow-x:auto}#qkd-tool table{width:100%;border-collapse:collapse;table-layout:auto;margin:0;display:table;font-size:11px}#qkd-tool th,#qkd-tool td{padding:8px 5px;border:0;border-bottom:1px solid var(--qkd-line);text-align:right;white-space:nowrap;width:auto}#qkd-tool th:first-child,#qkd-tool td:first-child{text-align:left}#qkd-tool .qkd-method p{font-size:12px;margin:10px 0;color:var(--qkd-muted)}#qkd-tool code{white-space:normal;overflow-wrap:anywhere;background:#eff3f8;color:#24415f;font-size:11px;padding:2px 4px}#qkd-tool a{color:var(--qkd-blue)}
+#qkd-tool select{display:block!important;visibility:visible!important;opacity:1!important}#qkd-tool input:not([type=range]),#qkd-tool button{font-family:inherit}#qkd-tool input:invalid{border-color:#cbd6e4}
 
-#li2025-tool .qkd-window-controls{margin-top:16px}#li2025-tool label>span{display:inline}#li2025-tool label sub{font-size:.8em;line-height:0;vertical-align:sub}#li2025-tool input[readonly]{background:#f0f5fb;color:#4d6580}#li2025-tool .qkd-link-table{margin:16px 0}#li2025-tool .qkd-link-table caption{text-align:left;font-size:12px;font-weight:600;margin-bottom:8px;color:#405c7c}#li2025-tool .qkd-link-table th{font-weight:500;white-space:normal}#li2025-tool .qkd-link-table td{background:#eef6ff;font-variant-numeric:tabular-nums;color:#204d7d}#li2025-tool .qkd-method h4{font-size:15px;font-weight:650;margin:24px 0 10px}#li2025-tool .qkd-method p{font-size:13px;line-height:1.9}#li2025-tool math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.1em;color:#253b56}#li2025-tool .qkd-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 10px;margin:10px 0;background:#f8faff;border:1px solid #e8eef6;border-radius:6px}#li2025-tool .qkd-equation math{font-size:16px;min-width:max-content;margin:8px auto}#li2025-tool .qkd-equation annotation{display:none}
-@media(max-width:1000px){#li2025-tool .qkd-workbench{grid-template-columns:1fr}#li2025-tool .qkd-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#li2025-tool .qkd-controls .qkd-card{margin:0}#li2025-tool .qkd-controls .qkd-card:last-child{grid-column:1/-1}#li2025-tool .qkd-results{grid-row:1}#li2025-tool .qkd-card{padding:18px}}
-@media(max-width:520px){#li2025-tool .qkd-controls{display:block}#li2025-tool .qkd-controls .qkd-card{margin-bottom:14px}#li2025-tool .qkd-card{padding:14px}#li2025-tool .qkd-metrics{padding:10px;grid-template-columns:1fr 1fr}#li2025-tool .qkd-main-metric{grid-column:1/-1}#li2025-tool .qkd-heading .qkd-actions button{flex:1}#li2025-tool .qkd-chart-title h3{font-size:20px}#li2025-tool #qkd-tooltip{font-size:10px;left:45px;max-width:calc(100% - 55px)}}
-#li2025-tool [data-quantity="neutral"]{--quantity-bg:#f4f6f8;--quantity-ink:#4e5c6d}
-#li2025-tool [data-quantity="space"]{--quantity-bg:#edf4ff;--quantity-ink:#315a85}
-#li2025-tool [data-quantity="atmosphere"]{--quantity-bg:#edf8f0;--quantity-ink:#36654b}
-#li2025-tool [data-quantity="total"]{--quantity-bg:#f3effb;--quantity-ink:#60458a}
-#li2025-tool [data-quantity="channel"]{--quantity-bg:#fff7e6;--quantity-ink:#80642c}
-#li2025-tool [data-quantity="window"]{--quantity-bg:#edf8fb;--quantity-ink:#235e6b}
-#li2025-tool [data-quantity="receiver"]{--quantity-bg:#fff1f3;--quantity-ink:#8a4353}
-#li2025-tool [data-quantity="power"]{--quantity-bg:#fff4e9;--quantity-ink:#865523}
-#li2025-tool table.qkd-result-table{margin:14px 0 4px;font-size:11px}
-#li2025-tool table.qkd-result-table caption{text-align:left;font-size:12px;font-weight:600;margin:0 0 8px;color:#405c7c}
-#li2025-tool table.qkd-result-table tr[data-quantity]>th,#li2025-tool table.qkd-result-table tr[data-quantity]>td{background:var(--quantity-bg);color:var(--quantity-ink);border-bottom:1px solid #ffffffc0;padding:8px 7px}
-#li2025-tool table.qkd-result-table th{font-weight:500;white-space:normal;line-height:1.6}
-#li2025-tool table.qkd-result-table td{font-weight:550;font-variant-numeric:tabular-nums}
-#li2025-tool .qkd-quantity-control{background:var(--quantity-bg);color:var(--quantity-ink);padding:9px;border-radius:7px}
-#li2025-tool .qkd-window-auto{grid-template-columns:1fr}
-#li2025-tool .qkd-derived{background:#f4f6f8;padding:8px 10px;border-radius:6px;color:#4e5c6d}
-#li2025-tool .qkd-efficiency-table th:first-child{width:44%}
-@media(max-width:520px){#li2025-tool table.qkd-result-table{font-size:11px}#li2025-tool table.qkd-result-table tr[data-quantity]>th,#li2025-tool table.qkd-result-table tr[data-quantity]>td{padding:8px 6px}}
-#li2025-tool .qkd-optimizer{border:1px solid #d5e3f5;border-radius:9px;background:#f8fbff;padding:14px;margin:16px 0}#li2025-tool .qkd-optimizer h4{margin:0 0 8px;font-size:15px;font-weight:650}#li2025-tool .qkd-optimizer .qkd-hint{margin:8px 0}#li2025-tool .qkd-optimizer .qkd-actions{margin-top:10px}#li2025-tool .qkd-opt-bounds{margin:10px 0}#li2025-tool #qkd-opt-status{color:#315a85}#li2025-tool #qkd-opt-results td{font-variant-numeric:tabular-nums}
-#li2025-tool .qkd-block-controls{margin-top:12px}#li2025-tool input:disabled{background:#f2f5f9;color:#63758a}#li2025-tool .qkd-security-fields{margin-top:12px}#li2025-tool #qkd-epsCor,#li2025-tool #qkd-epsPA{font-size:11px;letter-spacing:-.25px}
+#qkd-tool .qkd-window-controls{margin-top:16px}#qkd-tool label>span{display:inline}#qkd-tool label sub{font-size:.8em;line-height:0;vertical-align:sub}#qkd-tool input[readonly]{background:#f0f5fb;color:#4d6580}#qkd-tool .qkd-link-table{margin:16px 0}#qkd-tool .qkd-link-table caption{text-align:left;font-size:12px;font-weight:600;margin-bottom:8px;color:#405c7c}#qkd-tool .qkd-link-table th{font-weight:500;white-space:normal}#qkd-tool .qkd-link-table td{background:#eef6ff;font-variant-numeric:tabular-nums;color:#204d7d}#qkd-tool .qkd-method h4{font-size:15px;font-weight:650;margin:24px 0 10px}#qkd-tool .qkd-method p{font-size:13px;line-height:1.9}#qkd-tool math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif;font-size:1.1em;color:#253b56}#qkd-tool .qkd-equation{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 10px;margin:10px 0;background:#f8faff;border:1px solid #e8eef6;border-radius:6px}#qkd-tool .qkd-equation math{font-size:16px;min-width:max-content;margin:8px auto}#qkd-tool .qkd-equation annotation{display:none}
+@media(max-width:1000px){#qkd-tool .qkd-workbench{grid-template-columns:1fr}#qkd-tool .qkd-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#qkd-tool .qkd-controls .qkd-card{margin:0}#qkd-tool .qkd-controls .qkd-card:last-child{grid-column:1/-1}#qkd-tool .qkd-results{grid-row:1}#qkd-tool .qkd-card{padding:18px}}
+@media(max-width:520px){#qkd-tool .qkd-controls{display:block}#qkd-tool .qkd-controls .qkd-card{margin-bottom:14px}#qkd-tool .qkd-card{padding:14px}#qkd-tool .qkd-metrics{padding:10px;grid-template-columns:1fr 1fr}#qkd-tool .qkd-main-metric{grid-column:1/-1}#qkd-tool .qkd-heading .qkd-actions button{flex:1}#qkd-tool .qkd-chart-title h3{font-size:20px}#qkd-tool #qkd-tooltip{font-size:10px;left:45px;max-width:calc(100% - 55px)}}
+#qkd-tool [data-quantity="neutral"]{--quantity-bg:#f4f6f8;--quantity-ink:#4e5c6d}
+#qkd-tool [data-quantity="space"]{--quantity-bg:#edf4ff;--quantity-ink:#315a85}
+#qkd-tool [data-quantity="atmosphere"]{--quantity-bg:#edf8f0;--quantity-ink:#36654b}
+#qkd-tool [data-quantity="total"]{--quantity-bg:#f3effb;--quantity-ink:#60458a}
+#qkd-tool [data-quantity="channel"]{--quantity-bg:#fff7e6;--quantity-ink:#80642c}
+#qkd-tool [data-quantity="window"]{--quantity-bg:#edf8fb;--quantity-ink:#235e6b}
+#qkd-tool [data-quantity="receiver"]{--quantity-bg:#fff1f3;--quantity-ink:#8a4353}
+#qkd-tool [data-quantity="power"]{--quantity-bg:#fff4e9;--quantity-ink:#865523}
+#qkd-tool table.qkd-result-table{margin:14px 0 4px;font-size:11px}
+#qkd-tool table.qkd-result-table caption{text-align:left;font-size:12px;font-weight:600;margin:0 0 8px;color:#405c7c}
+#qkd-tool table.qkd-result-table tr[data-quantity]>th,#qkd-tool table.qkd-result-table tr[data-quantity]>td{background:var(--quantity-bg);color:var(--quantity-ink);border-bottom:1px solid #ffffffc0;padding:8px 7px}
+#qkd-tool table.qkd-result-table th{font-weight:500;white-space:normal;line-height:1.6}
+#qkd-tool table.qkd-result-table td{font-weight:550;font-variant-numeric:tabular-nums}
+#qkd-tool .qkd-quantity-control{background:var(--quantity-bg);color:var(--quantity-ink);padding:9px;border-radius:7px}
+#qkd-tool .qkd-window-auto{grid-template-columns:1fr}
+#qkd-tool .qkd-derived{background:#f4f6f8;padding:8px 10px;border-radius:6px;color:#4e5c6d}
+#qkd-tool .qkd-efficiency-table th:first-child{width:44%}
+@media(max-width:520px){#qkd-tool table.qkd-result-table{font-size:11px}#qkd-tool table.qkd-result-table tr[data-quantity]>th,#qkd-tool table.qkd-result-table tr[data-quantity]>td{padding:8px 6px}}
+#qkd-tool .qkd-optimizer{border:1px solid #d5e3f5;border-radius:9px;background:#f8fbff;padding:14px;margin:16px 0}#qkd-tool .qkd-optimizer h4{margin:0 0 8px;font-size:15px;font-weight:650}#qkd-tool .qkd-optimizer .qkd-hint{margin:8px 0}#qkd-tool .qkd-optimizer .qkd-actions{margin-top:10px}#qkd-tool .qkd-opt-bounds{margin:10px 0}#qkd-tool #qkd-opt-status{color:#315a85}#qkd-tool #qkd-opt-results td{font-variant-numeric:tabular-nums}
+#qkd-tool input:disabled{background:#f2f5f9;color:#63758a}#qkd-tool .qkd-security-fields{margin-top:12px}#qkd-tool #qkd-epsCor,#qkd-tool #qkd-epsPA{font-size:11px;letter-spacing:-.25px}
+
+/* Wide layout applies only to this calculator page. */
+body.qkd-page main.content{width:96%!important;max-width:1760px!important}
+body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{display:none!important}
+#qkd-tool .qkd-chart-settings{margin:8px 0;border-top:0;padding-top:0}
+#qkd-tool .qkd-chart-settings[open]>summary{margin-bottom:10px}
+#qkd-tool .qkd-chart-settings .qkd-range{margin-bottom:12px}
+#qkd-tool .qkd-chart-card>.qkd-chart-title{margin-bottom:10px}
+#qkd-tool.qkd-expanded{position:fixed;inset:10px;z-index:20000;margin:0;padding:18px 22px;background:#fff;border-radius:12px;box-shadow:0 12px 70px #18334a55;overflow:auto}
+#qkd-tool.qkd-expanded .qkd-heading{padding:0 0 12px}
+#qkd-tool.qkd-expanded .qkd-notice{display:none}
+@media(min-width:1001px){
+ #qkd-tool .qkd-workbench{grid-template-columns:minmax(330px,.85fr) minmax(560px,1.65fr);gap:24px}
+ #qkd-tool .qkd-controls,#qkd-tool .qkd-results{position:sticky;top:82px;max-height:var(--qkd-pane-height,calc(100dvh - 106px));overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;padding-right:8px;min-width:0}
+ #qkd-tool.qkd-expanded .qkd-controls,#qkd-tool.qkd-expanded .qkd-results{top:0;max-height:var(--qkd-pane-height,calc(100dvh - 150px))}
+ #qkd-tool .qkd-results .qkd-card{margin-bottom:0}
+}
+@media(max-width:1000px){#qkd-tool.qkd-expanded{inset:0;border-radius:0;padding:12px}body.qkd-page main.content{width:98%!important}}
 </style>
 
-<script id="li2025-core">
-/* Direct fixed-intensity port of Decoy_Li2025_corefunc.m. No DOM or dependencies. */
+<script id="qkd-core">
+/* Fixed-intensity finite-key model. No DOM or dependencies. */
 (function (global) {
   'use strict';
   function check(ok, message) { if (!ok) throw new Error(message); }
@@ -771,14 +780,8 @@
     const sampling=p.sampling===undefined ? 0 : p.sampling;
     check(Number.isFinite(sampling)&&sampling>=0&&sampling<=1,'公开抽样比例须在 0% 到 100% 之间。');
     const keep=1-sampling;
-    const blockMode=p.blockMode??'pulses',privacyBasis=p.privacyBasis??'retainedSignal';
-    check(['pulses','privacy'].includes(blockMode),'未知成钥分块方式。');
-    check(['retainedSignal','siftedSignal','allRetained','allSifted'].includes(privacyBasis),'未知隐私放大计数口径。');
-    check(p.basisBlock===undefined||(Number.isSafeInteger(p.basisBlock)&&p.basisBlock>0),'基矢比对批大小须为正安全整数。');
-    if(blockMode==='privacy'){
-      check(Number.isSafeInteger(p.privacyBlock)&&p.privacyBlock>0,'隐私放大输入块须为正安全整数。');
-      check(!['retainedSignal','allRetained'].includes(privacyBasis)||keep>0,'抽样比例为 100% 时无法积累抽样后隐私放大输入块。');
-    }
+    check(Number.isSafeInteger(p.privacyBlock)&&p.privacyBlock>0,'隐私放大输入块须为正安全整数。');
+    check(keep>0,'抽样比例为 100% 时无法积累隐私放大输入块。');
     const windowEfficiency=p.windowEfficiency===undefined ? erf(p.gate*Math.sqrt(Math.log(2))/p.fwhm) : p.windowEfficiency;
     check(Number.isFinite(windowEfficiency)&&windowEfficiency>=0&&windowEfficiency<=1,'窗口效率须在 0 到 1 之间。');
     const pdc=[(p.dc[0]+p.dc[1])/2*p.gate,(p.dc[2]+p.dc[3])/2*p.gate];
@@ -814,18 +817,12 @@
         m[j]=p.k.map((k,i)=>p.N*Cdt[j]*(P[j]*p.pk[i]*(pdc[j]+mis[j]*(-Math.expm1(-eta*k)))+p.afterpulse*D[i]/2));
       }
       check(n.flat().reduce((s,x)=>s+x,0)<=p.N*(1+1e-12) && m.every((row,j)=>row.every((x,i)=>x<=n[j][i])),'模型产生了不一致的探测/误码计数，请检查输入。');
-      // Accumulate one PA block using the same detector rates at this loss.
-      // basisBlock is a processing batch size, not an independent PA/security block.
-      let effectiveN=p.N;
-      if(blockMode==='privacy'){
-        const allIntensities=['allSifted','allRetained'].includes(privacyBasis);
-        const afterSampling=['retainedSignal','allRetained'].includes(privacyBasis);
-        const targetCounts=(allIntensities?n.flat().reduce((s,x)=>s+x,0):n[0][0]+n[1][0])*(afterSampling?keep:1);
-        effectiveN=targetCounts>0?p.privacyBlock/(targetCounts/p.N):0;
-        check(Number.isFinite(effectiveN),'所需发送脉冲数超出数值范围，请检查链路参数。');
-        const scale=effectiveN/p.N;
-        for(let j=0;j<2;j++){n[j]=n[j].map(x=>x*scale);m[j]=m[j].map(x=>x*scale);}
-      }
+      // One PA block consists of retained, matched-basis signal bits from both bases.
+      const targetCounts=(n[0][0]+n[1][0])*keep;
+      const effectiveN=targetCounts>0?p.privacyBlock/(targetCounts/p.N):0;
+      check(Number.isFinite(effectiveN),'所需发送脉冲数超出数值范围，请检查链路参数。');
+      const scale=effectiveN/p.N;
+      for(let j=0;j<2;j++){n[j]=n[j].map(x=>x*scale);m[j]=m[j].map(x=>x*scale);}
       const blockAvailable=effectiveN>0,duration=blockAvailable?effectiveN/p.f:null;
       // Uniform disclosure occurs after detection; rates include the full acquisition time.
       const nDetected=n.map(row=>row.slice()),mDetected=m.map(row=>row.slice());
@@ -845,7 +842,7 @@
       const privacy=n1.map((x,j)=>x*(1-entropy(phi[j])));
       const lRaw=privacy[0]+privacy[1]-leak-correction;
       const l=Math.max(0,Math.floor(Math.min(n[0][0]+n[1][0],lRaw)));
-      return {loss,l,lRaw,rate:blockAvailable?l/effectiveN:0,rateHz:blockAvailable?p.f*l/effectiveN:0,effectiveN:blockAvailable?effectiveN:null,duration,blockMode,privacyBasis,privacyBlock:blockMode==='privacy'?p.privacyBlock:null,basisBlock:p.basisBlock??null,n,m,qber,n1Expected,n1,e1,phi,privacy,leak,correction,Cdt,sourceValid,windowEfficiency,eta,sampling,keep,nDetected,mDetected,nSampled,security,
+      return {loss,l,lRaw,rate:blockAvailable?l/effectiveN:0,rateHz:blockAvailable?p.f*l/effectiveN:0,effectiveN:blockAvailable?effectiveN:null,duration,privacyBlock:p.privacyBlock,n,m,qber,n1Expected,n1,e1,phi,privacy,leak,correction,Cdt,sourceValid,windowEfficiency,eta,sampling,keep,nDetected,mDetected,nSampled,security,
         status:!blockAvailable?'no_detections':!sourceValid?'source_condition_failed':n1.some(x=>x<=0)?'insufficient_single_photon_counts':l===0?'no_positive_key':'ok'};
     }
     return {atLoss,windowEfficiency,sourceValid,security};
@@ -859,18 +856,18 @@
     return {distance,diameter,geo,geoDb,atmosphere,atmosphereDb,ab,abDb,loss:-abDb+g.extraLoss};
   }
   function channelLoss(distance,g) { return channelComponents(distance,g).loss; }
-  global.Li2025QKD=Object.freeze({createModel,calculate:(p,loss)=>createModel(p).atLoss(loss),channelLoss,channelComponents,erf});
+  global.QKDEngine=Object.freeze({createModel,calculate:(p,loss)=>createModel(p).atLoss(loss),channelLoss,channelComponents,erf});
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
-<script id="li2025-optimizer">
+<script id="qkd-optimizer">
 /* Bounded deterministic coarse search + multi-start pattern refinement, S/D only. */
 (function(global){
   'use strict';
   const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
   function check(ok,message){if(!ok)throw new Error(message);}
   async function optimizeSD(p,loss,settings={}){
-    const engine=global.Li2025QKD;
+    const engine=global.QKDEngine;
     const bounds=settings.bounds||[[0.05,1],[0.0001,0.4]];
     check(Array.isArray(bounds)&&bounds.length===2&&bounds.every(b=>Array.isArray(b)&&b.length===2&&b.every(Number.isFinite)&&b[0]>0&&b[1]>b[0]),'S/D 搜索范围须满足 0 < 下限 < 上限。');
     const maxEvaluations=settings.maxEvaluations??500,maxMs=settings.maxMs??1500;
@@ -881,7 +878,7 @@
     check(muHigh>muLow&&bounds[1][1]>nuLow,'当前真空态与搜索范围不兼容，请增大 S/D 上限。');
     let evaluations=1,best={k:p.k.slice(),result:baseline},lastYield=now();
     const cache=new Map(),points=[];
-    const score=r=>r.sourceValid&&Number.isFinite(r.lRaw)?(p.blockMode==='privacy'?(r.effectiveN>0?p.f*r.lRaw/r.effectiveN:-Infinity):r.lRaw):-Infinity;
+    const score=r=>r.sourceValid&&Number.isFinite(r.lRaw)?(r.effectiveN>0?p.f*r.lRaw/r.effectiveN:-Infinity):-Infinity;
     const key=k=>k.join(',');
     cache.set(key(p.k),best);
     const aborted=()=>{if(settings.signal?.aborted){const e=new Error('已取消优化');e.name='AbortError';throw e;}};
@@ -935,20 +932,41 @@
     return {baseline,result:best.result,k:best.result.l>0?best.k.slice():null,candidateK:best.k.slice(),fixedVacuum:w,
       evaluations,elapsedMs,reason,bounds:bounds.map(b=>b.slice()),loss,status:best.result.l>0?'positive_key_found':'no_positive_key_found'};
   }
-  global.Li2025Optimizer=Object.freeze({optimizeSD});
+  global.QKDOptimizer=Object.freeze({optimizeSD});
 })(typeof window!=='undefined'?window:globalThis);
 </script>
 
-<script id="li2025-ui">
+<script id="qkd-ui">
 (function () {
   'use strict';
-  const root=document.getElementById('li2025-tool');
+  const root=document.getElementById('qkd-tool');
   if (!root || root.dataset.ready) return;
   root.dataset.ready='true';
-  const $=id=>root.querySelector('#qkd-'+id), engine=window.Li2025QKD;
+  document.body.classList.add('qkd-page');
+  const $=id=>root.querySelector('#qkd-'+id), engine=window.QKDEngine;
+  let expandPlaceholder=null,previousBodyOverflow='';
+  function setExpanded(expanded){
+    if(expanded===root.classList.contains('qkd-expanded'))return;
+    if(expanded){expandPlaceholder=document.createComment('calculator position');root.before(expandPlaceholder);document.body.appendChild(root);previousBodyOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}
+    else{expandPlaceholder.replaceWith(root);expandPlaceholder=null;document.body.style.overflow=previousBodyOverflow;}
+    root.classList.toggle('qkd-expanded',expanded);$('expand').setAttribute('aria-pressed',String(expanded));$('expand').textContent=expanded?'退出大屏（Esc）':'大屏工作台';
+    requestAnimationFrame(()=>{if(state){drawChart();showPoint(Number($('current').value));}if(!expanded)$('expand').focus();});
+  }
+  $('expand').addEventListener('click',()=>setExpanded(!root.classList.contains('qkd-expanded')));
+  function dockWorkspace(){
+    if(window.innerWidth<=1000||root.classList.contains('qkd-expanded'))return;
+    const top=root.querySelector('.qkd-workbench').getBoundingClientRect().top;
+    const results=root.querySelector('.qkd-results'),wasScrolled=results.scrollTop>0;results.scrollTop=0;
+    if(top>83)window.scrollBy({top:top-82,behavior:'instant'});
+    if((top>83||wasScrolled)&&state){drawChart();showPoint(Number($('current').value));}
+  }
+  root.querySelector('.qkd-controls').addEventListener('focusin',dockWorkspace);
+  root.querySelector('.qkd-controls').addEventListener('wheel',dockWorkspace,{passive:true});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.classList.contains('qkd-expanded'))setExpanded(false);});
+  root.querySelector('.qkd-chart-settings').addEventListener('toggle',()=>{if(state){drawChart();showPoint(Number($('current').value));}});
   const inputs=Array.from(root.querySelectorAll('input:not([type=range]),select')).filter(el=>!['qkd-watts','qkd-dbm','qkd-transmission','qkd-transmissionDb'].includes(el.id));
   const defaults=Object.fromEntries(inputs.map(el=>[el.id,el.value]));
-  const storeKey='li2025-free-space-v1';
+  const storeKey='qkd-free-space-v1',legacyStoreKey='li2025-free-space-v1';
   let comparison=null, state=null, debounce=null, chartMap=null, resizeTimer=null;
   let optimization=null,optimizationController=null,optimizationTicket=0,displayedPoint=null;
   const units=()=> $('unit').value==='Hz';
@@ -968,7 +986,7 @@
     // N=1 is an internal probability-normalization reference, not the block length.
     // The actual emitted pulse count is computed per channel point as effectiveN.
     const p={N:1,f,sampling:bounded('sampling',0,100)/100,k:[read('mu'),read('nu'),read('w')],pk,etaBob,qA:read('qA'),qB:read('qB'),eX:read('eX'),eZ:read('eZ'),fEC:read('fEC'),gate:read('gate')*1e-12,fwhm:read('fwhm')*1e-12,deadtime:read('deadtime')*1e-9,afterpulse:read('afterpulse'),epsCor,securityMode:$('securityMode').value,dc:['dX0','dX1','dZ0','dZ1'].map(id=>bounded(id,0,Number.MAX_VALUE)+background)};
-    p.blockMode='privacy';p.basisBlock=read('basisBlock');p.privacyBasis=$('privacyBasis').value;p.privacyBlock=read('privacyBlock');
+    p.privacyBlock=read('privacyBlock');
     if(p.securityMode==='independent'){p.epsChernoff=read('epsChernoff');p.epsPhase=read('epsPhase');p.epsHat=read('epsHat');p.epsPA=read('epsPA');}
     else p.epsSec=bounded('epsTotal',0,1,true)/2-epsCor;
     if($('windowMode').value==='manual')p.windowEfficiency=bounded('windowEfficiency',0,1);
@@ -978,20 +996,17 @@
     return {p,geometry,wavelength,linkDistance};
   }
   function save() { try { localStorage.setItem(storeKey,JSON.stringify(Object.fromEntries(inputs.map(el=>[el.id,el.value])))); text('storage','已在本机浏览器保存'); } catch (_) { text('storage','当前浏览器未启用本地保存'); } }
-  function load() { try { const data=JSON.parse(localStorage.getItem(storeKey)||'null'); if (data) { if(!('qkd-securityMode' in data)&&typeof data['qkd-epsTotal']==='string')$('securityMode').value='auto'; inputs.forEach(el=>{ if (typeof data[el.id]==='string') el.value=data[el.id]; }); text('storage','已恢复上次输入'); } } catch (_) { /* Storage is optional. */ } }
+  function load() { try { const data=JSON.parse(localStorage.getItem(storeKey)||localStorage.getItem(legacyStoreKey)||'null'); if (data) { if(!('qkd-securityMode' in data)&&typeof data['qkd-epsTotal']==='string')$('securityMode').value='auto'; inputs.forEach(el=>{ if (typeof data[el.id]==='string') el.value=data[el.id]; }); text('storage','已恢复上次输入'); } } catch (_) { /* Storage is optional. */ } }
   function syncSecurityMode(){
     const independent=$('securityMode').value==='independent';
     $('security-auto').hidden=independent;$('security-independent').hidden=!independent;$('epsTotal').disabled=independent;
     ['epsChernoff','epsPhase','epsHat','epsPA'].forEach(id=>$(id).disabled=!independent);
-    text('security-note',independent?'默认对齐 keyComm.c：Chernoff 为 sConfidence/2，相位统计和熵辅助参数均取 epsilonx；正确性与隐私放大均取 2⁻³²。独立参数没有在本页合成为经证明的最终总安全界。成码公式仍采用本页 Li2025 实现。':'按最终安全参数自动分配：ε_sec=ε_total/2−ε_cor，ε̂=ε_sec/8，ε_PA=ε_sec/4；Chernoff 与相位统计参数均为 (ε_sec/8)²/5。');
+    text('security-note',independent?'默认对齐 keyComm.c：Chernoff 为 sConfidence/2，相位统计和熵辅助参数均取 epsilonx；正确性与隐私放大均取 2⁻³²。独立参数没有在本页合成为经证明的最终总安全界。':'按最终安全参数自动分配：ε_sec=ε_total/2−ε_cor，ε̂=ε_sec/8，ε_PA=ε_sec/4；Chernoff 与相位统计参数均为 (ε_sec/8)²/5。');
   }
   $('securityMode').addEventListener('change',update);
   $('security-keycomm').addEventListener('click',()=>{
     $('securityMode').value='independent';$('epsChernoff').value='5e-8';$('epsPhase').value='1e-10';$('epsHat').value='1e-10';$('epsPA').value=String(2**-32);$('epsCor').value=String(2**-32);update();
   });
-  function syncBlockMode(){
-    text('block-note','Li2025 明确 100k 筛选密钥做一次 LDPC、500k 做隐私放大，10% 抽样在前。默认将 500k 解释为抽样后信号态输入（强度口径为推定，可切换）；发送脉冲数和积累时间自动计算。不按每 100k 重复扣隐私放大修正。');
-  }
   function syncWindowMode(){
     const manual=$('windowMode').value==='manual';$('manual-window').hidden=!manual;$('windowEfficiency').readOnly=!manual;
     $('window-controls').classList.toggle('qkd-window-auto',!manual);
@@ -1014,7 +1029,7 @@
     invalidateOptimization();
     clearTimeout(debounce);
     try {
-      syncWindowMode();syncSecurityMode();syncBlockMode();
+      syncWindowMode();syncSecurityMode();
       const startTime=performance.now(), config=readConfig(), model=engine.createModel(config.p);
       const from=read('start'),to=read('end'),step=read('step');
       if (from<0||to<=from||step<=0) throw new Error('扫描范围须满足 0 ≤ 起点 < 终点，步长大于零。');
@@ -1068,7 +1083,10 @@
   }
   function drawChart() {
     const W=Math.max(300,Math.round($('chart').getBoundingClientRect().width||900));
-    const H=W<500?320:360,left=62,right=12,top=34,bottom=52,plotW=W-left-right,plotH=H-top-bottom;
+    const paneTop=Math.max(root.classList.contains('qkd-expanded')?0:82,root.querySelector('.qkd-workbench').getBoundingClientRect().top);
+    const paneHeight=Math.max(300,window.innerHeight-paneTop-24);
+    root.style.setProperty('--qkd-pane-height',paneHeight+'px');
+    const H=W<500?320:Math.max(210,Math.min(460,paneHeight-360)),left=62,right=12,top=34,bottom=52,plotW=W-left-right,plotH=H-top-bottom;
     $('chart').setAttribute('viewBox','0 0 '+W+' '+H);
     const all=state.curve.concat(state.oldCurve||[]),positive=all.map(rateValue).filter(v=>v>0);
     let low=positive.length?Math.floor(Math.log10(Math.min(...positive))):0;
@@ -1077,7 +1095,7 @@
     const xp=v=>left+(v-state.from)/(state.to-state.from)*plotW;
     const yp=v=>top+(high-Math.log10(v))/(high-low)*plotH;
     chartMap={x:xp,from:state.from,to:state.to,left,plotW,width:W};
-    let out='<title>Li2025 有限码长成码率</title><desc>蓝色为当前配置，橙色为保存的对照配置。零密钥点以底部叉号标记。</desc><rect width="'+W+'" height="'+H+'" fill="white"/>';
+    let out='<title>有限码长成码率</title><desc>蓝色为当前配置，橙色为保存的对照配置。零密钥点以底部叉号标记。</desc><rect width="'+W+'" height="'+H+'" fill="white"/>';
     const tick=(x,y,label,anchor='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#607087" font-size="12" font-family="Arial,Microsoft YaHei,sans-serif">'+label+'</text>';
     const yStep=Math.max(1,Math.ceil((high-low)/7));
     for (let exponent=low;exponent<=high;exponent+=yStep) { const y=yp(10**exponent);out+='<line x1="'+left+'" y1="'+y+'" x2="'+(W-right)+'" y2="'+y+'" stroke="#e3eaf3"/>'+tick(left-12,y+5,'10<tspan baseline-shift="super" font-size="9">'+String(exponent).replace('-','−')+'</tspan>'); }
@@ -1147,7 +1165,7 @@
     $('optimize').disabled=true;$('opt-cancel').hidden=false;text('opt-status','正在搜索当前点；可取消或修改参数。');
     try{
       const bounds=[[read('opt-mu-min'),read('opt-mu-max')],[read('opt-nu-min'),read('opt-nu-max')]];
-      const result=await window.Li2025Optimizer.optimizeSD(config.p,loss,{bounds,signal:controller.signal,
+      const result=await window.QKDOptimizer.optimizeSD(config.p,loss,{bounds,signal:controller.signal,
         onProgress:progress=>{if(ticket===optimizationTicket)text('opt-status','正在搜索 · 已评估 '+progress.evaluations+' 组 · 当前最好 '+prettyRate(progress.bestRateHz));}});
       if(ticket!==optimizationTicket)return;
       if(!result.k){text('opt-status','给定范围与预算内未找到正密钥；当前参数保持不变。已评估 '+result.evaluations+' 组。');return;}
@@ -1174,8 +1192,8 @@
   }
   $('preset').addEventListener('click',()=>restore(true));$('reset').addEventListener('click',()=>restore(false));
   function download(name,type,body){const url=URL.createObjectURL(new Blob([body],{type}));const link=document.createElement('a');link.href=url;link.download=name;root.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  $('svg').addEventListener('click',()=>{if(!state)return;const svg=$('chart').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.querySelector('[data-hover]').remove();download('Li2025-key-rate.svg','image/svg+xml',new XMLSerializer().serializeToString(svg));});
-  $('json').addEventListener('click',()=>{if(!state)return;download('Li2025-key-rate.json','application/json',JSON.stringify({model:'Li2025 fixed-intensity; fixed PA input block; uniform public sampling; explicit security allocation; basis batch recorded separately',axis:$('axis').value,units:{x:$('axis').value==='loss'?'dB':'km',rate:'bit/pulse',rateHz:'bit/s',loss:'dB'},configuration:state.config,comparisonConfiguration:comparison,currentX:Number($('current').value),curve:state.curve,comparisonCurve:state.oldCurve},null,2));});
+  $('svg').addEventListener('click',()=>{if(!state)return;const svg=$('chart').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.querySelector('[data-hover]').remove();download('QKD-key-rate.svg','image/svg+xml',new XMLSerializer().serializeToString(svg));});
+  $('json').addEventListener('click',()=>{if(!state)return;download('QKD-key-rate.json','application/json',JSON.stringify({model:'QKD fixed-intensity; fixed PA input block; uniform public sampling; explicit security allocation; retained matched signal bits from both bases',axis:$('axis').value,units:{x:$('axis').value==='loss'?'dB':'km',rate:'bit/pulse',rateHz:'bit/s',loss:'dB'},configuration:state.config,comparisonConfiguration:comparison,currentX:Number($('current').value),curve:state.curve,comparisonCurve:state.oldCurve},null,2));});
   const converters=[['watts','dbm',v=>v>0?10*Math.log10(v*1000):null],['dbm','watts',v=>10**(v/10)/1000],['transmission','transmissionDb',v=>v>0&&v<=1?10*Math.log10(v):null],['transmissionDb','transmission',v=>v<=0?10**(v/10):null]];
   converters.forEach(([from,to,fn])=>$(from).addEventListener('input',()=>{const raw=$(from).value.trim(),v=Number(raw),answer=raw&&Number.isFinite(v)?fn(v):null;$(to).value=answer!==null&&Number.isFinite(answer)?Number(answer.toPrecision(12)):'';}));
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(state){drawChart();showPoint(Number($('current').value));}},100);});
@@ -1513,87 +1531,6 @@
 
 
 
-    </div>
-    <div id="toc-aside" class="expanded col l3 hide-on-med-and-down">
-        <div class="toc-widget card" style="background-color: white;">
-            <div class="toc-title"><i class="far fa-list-alt"></i>&nbsp;&nbsp;目录</div>
-            <div id="toc-content"></div>
-        </div>
-    </div>
-</div>
-
-<!-- TOC 悬浮按钮. -->
-
-<div id="floating-toc-btn" class="hide-on-med-and-down">
-    <a class="btn-floating btn-large bg-color">
-        <i class="fas fa-list-ul"></i>
-    </a>
-</div>
-
-
-<script src="/libs/tocbot/tocbot.min.js"></script>
-<script>
-    $(function () {
-        tocbot.init({
-            tocSelector: '#toc-content',
-            contentSelector: '#articleContent',
-            headingsOffset: -($(window).height() * 0.4 - 45),
-            collapseDepth: Number('0'),
-            headingSelector: 'h2, h3, h4'
-        });
-
-        // Set scroll toc fixed.
-        let tocHeight = parseInt($(window).height() * 0.4 - 64);
-        let $tocWidget = $('.toc-widget');
-        $(window).scroll(function () {
-            let scroll = $(window).scrollTop();
-            /* add post toc fixed. */
-            if (scroll > tocHeight) {
-                $tocWidget.addClass('toc-fixed');
-            } else {
-                $tocWidget.removeClass('toc-fixed');
-            }
-        });
-
-        
-        /* 修复文章卡片 div 的宽度. */
-        let fixPostCardWidth = function (srcId, targetId) {
-            let srcDiv = $('#' + srcId);
-            if (srcDiv.length === 0) {
-                return;
-            }
-
-            let w = srcDiv.width();
-            if (w >= 450) {
-                w = w + 21;
-            } else if (w >= 350 && w < 450) {
-                w = w + 18;
-            } else if (w >= 300 && w < 350) {
-                w = w + 16;
-            } else {
-                w = w + 14;
-            }
-            $('#' + targetId).width(w);
-        };
-
-        // 切换TOC目录展开收缩的相关操作.
-        const expandedClass = 'expanded';
-        let $tocAside = $('#toc-aside');
-        let $mainContent = $('#main-content');
-        $('#floating-toc-btn .btn-floating').click(function () {
-            if ($tocAside.hasClass(expandedClass)) {
-                $tocAside.removeClass(expandedClass).hide();
-                $mainContent.removeClass('l9');
-            } else {
-                $tocAside.addClass(expandedClass).show();
-                $mainContent.addClass('l9');
-            }
-            fixPostCardWidth('artDetail', 'prenext-posts');
-        });
-        
-    });
-</script>
-
     
 
 </main>
@@ -1683,7 +1620,7 @@
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">48.5k</span>
+                        class="white-color">48.4k</span>
             
             
             
