@@ -582,7 +582,7 @@
             <label><span>熵辅助参数 ε̂</span><input id="qkd-epsHat" type="number" value="1e-10" min="0" max="1" step="any"></label>
             <label><span>隐私放大参数 ε<sub>PA</sub></span><input id="qkd-epsPA" type="number" value="2.3283064365386963e-10" min="0" max="1" step="any"></label>
           </div>
-          <div class="qkd-actions qkd-security-fields"><button type="button" id="qkd-security-keycomm" class="qkd-quiet">载入 keyComm.c 安全参数</button></div>
+          <div class="qkd-actions qkd-security-fields"><button type="button" id="qkd-security-defaults" class="qkd-quiet">载入默认安全参数</button></div>
           <p id="qkd-security-note" class="qkd-hint"></p>
           <p class="qkd-hint">暗计数与背景计数填写时间筛选前的速率，背景平均分到四通道。信号的窗口通过率由“接收与信道”中的设置确定，只计入一次。屏蔽沿用 MATLAB 的每基有效死时间近似；此处的有效死时间不等同于探测器本征恢复时间。</p>
         </details>
@@ -652,7 +652,7 @@
     <div class="qkd-equation" aria-label="固定隐私放大块积累时间"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mtext>block</mtext></msub><mo>=</mo><mfrac><msub><mi>M</mi><mtext>PA</mtext></msub><msub><mi>C</mi><mtext>target</mtext></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>N</mi><mtext>block</mtext></msub><mo>=</mo><mi>f</mi><msub><mi>T</mi><mtext>block</mtext></msub><mo>,</mo><mspace width="1em"></mspace><mi>R</mi><mo>=</mo><mfrac><mi>ℓ</mi><msub><mi>T</mi><mtext>block</mtext></msub></mfrac></mrow></math></div>
     <p>M_PA 为隐私放大输入块大小，C_target=(1−s)(C_X,S+C_Z,S) 为保留信号比特的每秒计数。发送脉冲数 N 与积累时间自动计算。纠错成功后保留数据长度不因公开校验信息而直接缩短；整块纠错泄露量在最终输出长度公式中统一扣除。当前曲线假设纠错成功，不模拟 LDPC 失败、处理和通信等待、认证开销及实验结束时不足整块的数据舍弃。各安全参数按单个成钥块解释。</p>
     <h4>独立统计参数（页面默认）</h4>
-    <p>默认数值对齐 keyComm.c：sConfidence=1e-7，因此 Chernoff 单侧尾概率为 5e-8；相位统计参数为 epsilonx=1e-10，熵辅助参数也按其末项 epsilonx 取 1e-10；ε_cor 与 ε_PA 均为 2⁻³²。Chernoff 参数分别用于观测到期望界及期望到实际界；相位统计参数只用于相位误码上界。独立模式不套用下面的统一参数分配，也不报告推定的最终总安全参数。</p>
+    <p>默认 Chernoff 单侧尾概率为 5e-8，相位统计参数和熵辅助参数均为 1e-10；ε_cor 与 ε_PA 均为 2⁻³²。Chernoff 参数分别用于观测到期望界及期望到实际界；相位统计参数只用于相位误码上界。独立模式不套用下面的统一参数分配，也不报告推定的最终总安全参数。</p>
     <p>这里对齐参数取值，不复制 C 文件中的公式差异：本页安全扣减分母仍为 √2·ε_PA·ε̂，C 文件使用 2√2·ε_PA·epsilonx。相同辅助参数下，仅此差异使本页多扣 4 bit；C 中的 X/Z 配对及其他实现差异仍需分别核对。</p>
     <h4>安全参数自动分配模式</h4>
 <div class="qkd-equation" aria-label="最终安全参数到秘密性参数的换算"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>total</mtext></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\varepsilon_{\mathrm{sec}}=\frac{\varepsilon_{\mathrm{total}}}{2}-\varepsilon_{\mathrm{cor}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="安全参数默认分配"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mover><mi>ε</mi><mo>^</mo></mover><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>4</mn></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>ξ</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mn>5</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\hat\varepsilon=\frac{\varepsilon_{\mathrm{sec}}}{8},\quad\varepsilon_{\mathrm{PA}}=\frac{\varepsilon_{\mathrm{sec}}}{4},\quad\xi=\frac{(\varepsilon_{\mathrm{sec}}/8)^2}{5}</annotation></semantics></math></div>    <p>未加入光强波动、实测计数输入或额外光源标定失效概率。</p>
@@ -1001,10 +1001,10 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
     const independent=$('securityMode').value==='independent';
     $('security-auto').hidden=independent;$('security-independent').hidden=!independent;$('epsTotal').disabled=independent;
     ['epsChernoff','epsPhase','epsHat','epsPA'].forEach(id=>$(id).disabled=!independent);
-    text('security-note',independent?'默认对齐 keyComm.c：Chernoff 为 sConfidence/2，相位统计和熵辅助参数均取 epsilonx；正确性与隐私放大均取 2⁻³²。独立参数没有在本页合成为经证明的最终总安全界。':'按最终安全参数自动分配：ε_sec=ε_total/2−ε_cor，ε̂=ε_sec/8，ε_PA=ε_sec/4；Chernoff 与相位统计参数均为 (ε_sec/8)²/5。');
+    text('security-note',independent?'默认 Chernoff 单侧尾概率为 5e-8，相位统计和熵辅助参数均为 1e-10；正确性与隐私放大均取 2⁻³²。独立参数没有在本页合成为经证明的最终总安全界。':'按最终安全参数自动分配：ε_sec=ε_total/2−ε_cor，ε̂=ε_sec/8，ε_PA=ε_sec/4；Chernoff 与相位统计参数均为 (ε_sec/8)²/5。');
   }
   $('securityMode').addEventListener('change',update);
-  $('security-keycomm').addEventListener('click',()=>{
+  $('security-defaults').addEventListener('click',()=>{
     $('securityMode').value='independent';$('epsChernoff').value='5e-8';$('epsPhase').value='1e-10';$('epsHat').value='1e-10';$('epsPA').value=String(2**-32);$('epsCor').value=String(2**-32);update();
   });
   function syncWindowMode(){
