@@ -77,9 +77,9 @@
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>LA.init({id:"3Kq7DBTSsyAPWjmI",ck:"3Kq7DBTSsyAPWjmI"})</script>
 
-<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="老王Hub" type="application/atom+xml">
-
+<meta name="generator" content="Hexo 7.3.0">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+<link rel="alternate" href="/atom.xml" title="老王Hub" type="application/atom+xml">
 </head>
 
 <!-- KaTeX 支持 -->
@@ -435,14 +435,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    10.8k
+                    11k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    55 分
+                    56 分
                 </div>
                 
 
@@ -548,7 +548,9 @@
           <tr><th scope="row">单个成钥块发送脉冲数</th><td id="qkd-effective-N">—</td></tr>
           <tr><th scope="row">单个成钥块积累时间 / s</th><td id="qkd-block-time">—</td></tr>
           <tr><th scope="row">两基信号态保留比特合计</th><td id="qkd-block-kept">—</td></tr>
+          <tr><th scope="row">Bob 每秒有效探测计数 / cps</th><td id="qkd-bob-count-rate" aria-live="polite">—</td></tr>
         </tbody></table></div>
+        <p class="qkd-hint">Bob 计数为当前查看点的四通道合计估计值，含信号、诱骗和真空态；已做软件时间窗筛选并计入背景、后脉冲及有效死时间，位于基矢筛选与公开抽样之前。采用各基共用的简化死时间模型，单位 cps 为每秒点击次数。</p>
         <div class="qkd-grid">
           <label>Alice 选 X 概率<input id="qkd-qA" type="number" value="0.5" min="0" max="1" step="0.01"></label>
           <label>Bob 选 X 概率<input id="qkd-qB" type="number" value="0.5" min="0" max="1" step="0.01"></label>
@@ -843,6 +845,15 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
         m[j]=p.k.map((k,i)=>p.N*Cdt[j]*(P[j]*p.pk[i]*(pdc[j]+mis[j]*(-Math.expm1(-eta*k)))+p.afterpulse*D[i]/2));
       }
       check(n.flat().reduce((s,x)=>s+x,0)<=p.N*(1+1e-12) && m.every((row,j)=>row.every((x,i)=>x<=n[j][i])),'模型产生了不一致的探测/误码计数，请检查输入。');
+      // Receiver load includes mismatched bases and every intensity.
+      // Use Bob's basis probabilities; Alice's basis and public sampling do not remove clicks.
+      const bobBasis=[p.qB,1-p.qB];
+      const bobCountRate=bobBasis.reduce((sum,probability,j)=>{
+        const rawProbability=p.k.reduce((total,k,i)=>
+          total+probability*p.pk[i]*(1-(1-2*pdc[j])*Math.exp(-eta*k))*(1+p.afterpulse),0);
+        const rawRate=p.f*rawProbability;
+        return sum+rawRate/(1+rawRate*p.deadtime);
+      },0);
       // One PA block consists of retained, matched-basis signal bits from both bases.
       const targetCounts=(n[0][0]+n[1][0])*keep;
       const effectiveN=targetCounts>0?p.privacyBlock/(targetCounts/p.N):0;
@@ -868,7 +879,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
       const privacy=n1.map((x,j)=>x*(1-entropy(phi[j])));
       const lRaw=privacy[0]+privacy[1]-leak-correction;
       const l=Math.max(0,Math.floor(Math.min(n[0][0]+n[1][0],lRaw)));
-      return {loss,l,lRaw,rate:blockAvailable?l/effectiveN:0,rateHz:blockAvailable?p.f*l/effectiveN:0,effectiveN:blockAvailable?effectiveN:null,duration,privacyBlock:p.privacyBlock,n,m,qber,n1Expected,n1,e1,phi,privacy,leak,correction,Cdt,sourceValid,windowEfficiency,eta,sampling,keep,nDetected,mDetected,nSampled,security,
+      return {loss,l,lRaw,rate:blockAvailable?l/effectiveN:0,rateHz:blockAvailable?p.f*l/effectiveN:0,effectiveN:blockAvailable?effectiveN:null,duration,privacyBlock:p.privacyBlock,n,m,qber,n1Expected,n1,e1,phi,privacy,leak,correction,Cdt,sourceValid,windowEfficiency,eta,sampling,keep,nDetected,mDetected,nSampled,security,bobCountRate,
         status:!blockAvailable?'no_detections':!sourceValid?'source_condition_failed':n1.some(x=>x<=0)?'insufficient_single_photon_counts':l===0?'no_positive_key':'ok'};
     }
     return {atLoss,windowEfficiency,sourceValid,security};
@@ -1094,6 +1105,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
       $('current').value=Number(value.toPrecision(10));$('slider').value=value;
       text('duration',r.duration===null?'无法积累':format(r.duration,7)+' s');
       text('effective-N',format(r.effectiveN,9));text('block-time',format(r.duration,8));text('block-kept',format(r.n[0][0]+r.n[1][0],9));
+      text('bob-count-rate',format(r.bobCountRate,8));
       text('rate',prettyRate(r.rateHz));text('per-pulse',format(r.rate,7)+' bit/pulse');text('key',r.l.toLocaleString('en-US',{maximumFractionDigits:0}));text('channel',r.loss.toFixed(3)+' dB');
       const labels={no_detections:'无探测计数，无法积累成钥块',ok:'当前点可成码',no_positive_key:'当前点无正密钥',source_condition_failed:'光源界条件不成立',insufficient_single_photon_counts:'单光子统计不足'};
       text('status',labels[r.status]);
@@ -1646,7 +1658,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">49.3k</span>
+                        class="white-color">49.5k</span>
             
             
             
