@@ -435,14 +435,14 @@
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    13.4k
+                    13.5k
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-clock fa-fw"></i>阅读时长:&nbsp;&nbsp;
-                    65 分
+                    66 分
                 </div>
                 
 
@@ -487,7 +487,7 @@
           <strong>诱骗 D</strong><input aria-label="诱骗态平均光子数" id="qkd-nu" type="number" value="0.1" min="0" step="0.001"><input aria-label="诱骗态发送概率" id="qkd-pD" type="number" value="0.25" min="0" max="1" step="0.01">
           <strong>真空 V</strong><input aria-label="真空态平均光子数" id="qkd-w" type="number" value="0.0002" min="0" step="0.0001"><output id="qkd-pV">0.25</output>
         </div>
-        <p class="qkd-hint">真空态允许残余光；要求 μ &gt; ν &gt; w ≥ 0，三个发送概率均大于零。真空态概率由另外两态自动补足。光强在本次扫描中固定。</p>
+        <p class="qkd-hint">真空态允许残余光；要求 $\mu\gt\nu\gt w\ge0$，三个发送概率均大于零。真空态概率由另外两态自动补足。光强在本次扫描中固定。</p>
         <div class="qkd-inline qkd-derived"><span>当前查看点 · 成钥块积累时间</span><strong id="qkd-duration">—</strong></div>
         <details><summary>光源平均功率</summary>
           <label>波长 / nm<input id="qkd-wavelength" type="number" value="1550.92" min="0" step="0.01"></label>
@@ -509,7 +509,7 @@
         </div>
         <div class="qkd-grid qkd-window-controls" id="qkd-window-controls">
           <label>窗口效率来源<select class="browser-default" id="qkd-windowMode"><option value="gaussian">按高斯时间窗计算</option><option value="manual" selected="">手动输入窗口效率</option></select></label>
-          <label id="qkd-manual-window" class="qkd-quantity-control" data-quantity="window"><span>手动窗口效率 η<sub>win</sub></span><input id="qkd-windowEfficiency" type="number" value="0.8" min="0" max="1" step="any"></label>
+          <label id="qkd-manual-window" class="qkd-quantity-control" data-quantity="window"><span>手动窗口效率 $\eta_{\mathrm{win}}$</span><input id="qkd-windowEfficiency" type="number" value="0.8" min="0" max="1" step="any"></label>
         </div>
         <p class="qkd-hint" id="qkd-window-note">默认手动窗口效率为 0.8，结果见下表；可切换为高斯时间窗计算。</p>
         <div class="qkd-table-wrap"><table class="qkd-result-table qkd-efficiency-table"><caption>接收效率计算结果</caption><thead><tr><th>物理量</th><th>效率</th><th>dB</th></tr></thead><tbody>
@@ -520,7 +520,7 @@
         <details id="qkd-geometry" open=""><summary>自由空间距离模型 / A—B 镜间计算</summary>
           <div class="qkd-grid">
             <label>计算距离 / km<input id="qkd-linkDistance" type="number" value="7" min="0" step="any"></label>
-            <label>发散半角 / μrad<input id="qkd-divergence" type="number" value="30" min="0" step="1"></label>
+            <label>发散半角 / $\mu\mathrm{rad}$<input id="qkd-divergence" type="number" value="30" min="0" step="1"></label>
             <label>发送口径 / m<input id="qkd-transmitter" type="number" value="0.08" min="0" step="0.01"></label>
             <label>接收口径 / m<input id="qkd-receiver" type="number" value="0.28" min="0" step="0.01"></label>
             <label>大气衰减系数 / dB·km⁻¹<input id="qkd-atmosphere" type="number" value="0.34" min="0" step="any"></label>
@@ -569,25 +569,26 @@
             <label>Z0 暗计数 / s⁻¹<input id="qkd-dZ0" type="number" value="0" min="0" step="10"></label>
             <label>Z1 暗计数 / s⁻¹<input id="qkd-dZ1" type="number" value="0" min="0" step="10"></label>
             <label>四通道总背景计数 / s⁻¹<input id="qkd-background" type="number" value="640" min="0" step="10"></label>
-            <label><span>后脉冲概率（τ &gt; 0 时填零屏蔽值）p<sub>ap,0</sub></span><input id="qkd-afterpulse" type="number" value="0.02" min="0" max="1" step="0.001"></label>
-            <label>后脉冲衰减时间 τ / ns（示例）<input id="qkd-apTau" type="number" value="1000" min="0" step="any"></label>
+            <label><span>后脉冲概率（$\tau\gt 0$ 时填零屏蔽值）$p_{\mathrm{ap},0}$</span><input id="qkd-afterpulse" type="number" value="0.02" min="0" max="1" step="0.001"></label>
+            <label>后脉冲衰减时间 $\tau$ / ns（示例）<input id="qkd-apTau" type="number" value="1000" min="0" step="any"></label>
             <label>时间分布 FWHM / ps<input id="qkd-fwhm" type="number" value="70" min="0" step="1"></label>
-            <label><span>纠错效率 f<sub>EC</sub></span><input id="qkd-fEC" type="number" value="1.16" min="1" step="0.01"></label>
+            <label><span>纠错效率 $f_{\mathrm{EC}}$</span><input id="qkd-fEC" type="number" value="1.16" min="1" step="0.01"></label>
             <label>安全参数设置<select class="browser-default" id="qkd-securityMode"><option value="independent" selected="">独立设置统计参数</option><option value="auto">总安全参数自动分配</option></select></label>
-            <label><span>正确性参数 ε<sub>cor</sub></span><input id="qkd-epsCor" type="number" value="2.3283064365386963e-10" min="0" max="1" step="any"></label>
+            <label><span>正确性参数 $\varepsilon_{\mathrm{cor}}$</span><input id="qkd-epsCor" type="number" value="2.3283064365386963e-10" min="0" max="1" step="any"></label>
           </div>
           <div class="qkd-grid qkd-security-fields" id="qkd-security-auto" hidden="">
-            <label><span>最终安全参数 ε<sub>total</sub></span><input id="qkd-epsTotal" type="number" value="2.3283064365386963e-9" min="0" max="1" step="any" disabled=""></label>
+            <label><span>最终安全参数 $\varepsilon_{\mathrm{total}}$</span><input id="qkd-epsTotal" type="number" value="2.3283064365386963e-9" min="0" max="1" step="any" disabled=""></label>
           </div>
           <div class="qkd-grid qkd-security-fields" id="qkd-security-independent">
-            <label><span>Chernoff 单侧尾概率 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub></mrow></math></span><input id="qkd-epsChernoff" type="number" value="5e-8" min="0" max="1" step="any"></label>
-            <label><span>相位误码统计参数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math></span><input id="qkd-epsPhase" type="number" value="1e-10" min="0" max="1" step="any"></label>
-            <label><span>熵辅助参数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover></mrow></math></span><input id="qkd-epsHat" type="number" value="1e-10" min="0" max="1" step="any"></label>
-            <label><span>隐私放大参数 ε<sub>PA</sub></span><input id="qkd-epsPA" type="number" value="2.3283064365386963e-10" min="0" max="1" step="any"></label>
+            <label><span>Chernoff 单侧尾概率 $\xi_{\mathrm{Ch}}$</span><input id="qkd-epsChernoff" type="number" value="5e-8" min="0" max="1" step="any"></label>
+            <label><span>相位误码统计参数 $\xi_{\mathrm{ph}}$</span><input id="qkd-epsPhase" type="number" value="1e-10" min="0" max="1" step="any"></label>
+            <label><span>熵辅助参数 $\hat{\varepsilon}$</span><input id="qkd-epsHat" type="number" value="1e-10" min="0" max="1" step="any"></label>
+            <label><span>隐私放大参数 $\varepsilon_{\mathrm{PA}}$</span><input id="qkd-epsPA" type="number" value="2.3283064365386963e-10" min="0" max="1" step="any"></label>
           </div>
           <div class="qkd-actions qkd-security-fields"><button type="button" id="qkd-security-defaults" class="qkd-quiet">载入默认安全参数</button></div>
-          <p id="qkd-security-note" class="qkd-hint"></p>
-          <p class="qkd-hint">暗计数与背景计数填写时间筛选前的速率，背景平均分到四通道。信号的窗口通过率由“接收与信道”中的设置确定，只计入一次。τ 表示剩余后脉冲降至约 36.8% 所需的时间，默认 1000 ns 仅作演示，请用探测器后脉冲延迟分布标定。概率填 TDC 屏蔽前的值，已含探测器自身恢复的影响。若输入已扣除屏蔽的实测概率，设 τ = 0 直接使用。屏蔽沿用 MATLAB 的每基有效死时间近似；此处的有效死时间不等同于探测器本征恢复时间。</p>
+          <p id="qkd-security-note" class="qkd-hint">各参数分别输入，具体含义见下方“计算口径与公式”。统计尾概率不是 QBER，隐私放大参数不是密钥保留比例。</p>
+          <p id="qkd-security-note-auto" hidden="" class="qkd-hint">由最终总安全参数自动分配：$\varepsilon_{\mathrm{sec}}=\frac{\varepsilon_{\mathrm{total}}}{2}-\varepsilon_{\mathrm{cor}}$；$\hat{\varepsilon}=\frac{\varepsilon_{\mathrm{sec}}}{8}$，$\varepsilon_{\mathrm{PA}}=\frac{\varepsilon_{\mathrm{sec}}}{4}$。两种统计参数使用同一预算，详见下方公式。</p>
+          <p class="qkd-hint">暗计数与背景计数填写时间筛选前的速率，背景平均分到四通道。信号的窗口通过率由“接收与信道”中的设置确定，只计入一次。$\tau$ 表示剩余后脉冲降至约 36.8% 所需的时间，默认 1000 ns 仅作演示，请用探测器后脉冲延迟分布标定。概率填 TDC 屏蔽前的值，已含探测器自身恢复的影响。若输入已扣除屏蔽的实测概率，设 $\tau=0$ 直接使用。屏蔽沿用 MATLAB 的每基有效死时间近似；此处的有效死时间不等同于探测器本征恢复时间。</p>
         </details>
       </section>
     </div>
@@ -624,7 +625,7 @@
             <div class="qkd-table-wrap"><table><thead><tr><th>当前点比较</th><th>原配置</th><th>搜索结果</th></tr></thead><tbody>
               <tr><th scope="row">信号 S 平均光子数</th><td id="qkd-opt-before-mu">—</td><td id="qkd-opt-after-mu">—</td></tr>
               <tr><th scope="row">诱骗 D 平均光子数</th><td id="qkd-opt-before-nu">—</td><td id="qkd-opt-after-nu">—</td></tr>
-              <tr><th scope="row">成码率 / bit·s⁻¹</th><td id="qkd-opt-before-rate">—</td><td id="qkd-opt-after-rate">—</td></tr>
+              <tr><th scope="row">成码率 / $\mathrm{bit}\cdot\mathrm{s}^{-1}$</th><td id="qkd-opt-before-rate">—</td><td id="qkd-opt-after-rate">—</td></tr>
             </tbody></table></div>
             <div class="qkd-actions"><button type="button" id="qkd-opt-apply" disabled="">应用 S / D 并重画曲线</button><span id="qkd-opt-gain" class="qkd-muted"></span></div>
           </div>
@@ -644,97 +645,97 @@
   <details class="qkd-card qkd-method"><summary>计算口径与公式</summary>
     <p>固定光强的有限码长计算流程：探测计数 → 扣除公开样本 → 保留计数的期望计数 Chernoff 界 → 信号态单光子期望下界 → 当前有限块实际下界 → X/Z 交叉估计相位误码 → 两基信号态成钥。诱骗态和真空态用于估计，不直接加入原始密钥。</p>
     <h4>从一次发射到信号态 QBER</h4>
-    <p>结果表中的 QBER 回答的是，在 Alice 与 Bob 选了相同基、使用信号态且记录到点击的比特中，有多少比例判错？例如，X 基保留 250 000 bit，其中约 2 451 bit 判错，QBER 就是 2 451 ÷ 250 000 ≈ 0.9804%。没有点击的脉冲不进入分母。下面按一次发射的顺序说明分子和分母怎么得到。</p>
+    <p>结果表中的 QBER 回答的是，在 Alice 与 Bob 选了相同基、使用信号态且记录到点击的比特中，有多少比例判错？例如，X 基保留 250 000 bit，其中约 2 451 bit 判错，QBER 就是 $\frac{2451}{250000}\approx0.9804\%$。没有点击的脉冲不进入分母。下面按一次发射的顺序说明分子和分母怎么得到。</p>
     <h4>1. 哪些脉冲会进入同一栏统计？</h4>
-    <p>用 B 表示 X 或 Z 基，用 k 表示一档光强的平均光子数。信号态 S、诱骗态 D 和真空态 V 分别对应 k = μ、ν、w，发送概率记为 p<sub>k</sub>。当 w 大于零时，真空档仍有少量光子。结果表的 QBER 只取 k = μ。</p>
-    <p>记 Alice 和 Bob 独立选择 X 基的概率为 q<sub>A</sub> 和 q<sub>B</sub>。两人同时选择指定基的概率分别为 P<sub>X</sub> = q<sub>A</sub>q<sub>B</sub>、P<sub>Z</sub> = (1 − q<sub>A</sub>)(1 − q<sub>B</sub>)。若两人各以 50% 的概率选 X，信号态发送概率也为 50%，那么每 1 000 次发射平均有 125 次属于 X 基信号态，另有 125 次属于 Z 基信号态。这时还没有考虑光子损耗。</p>
+    <p>用 $B$ 表示 X 或 Z 基，用 $k$ 表示一档光强的平均光子数。信号态 S、诱骗态 D 和真空态 V 分别对应 $k=\mu$、$\nu$、$w$，发送概率记为 $p_{k}$。当 $w$ 大于零时，真空档仍有少量光子。结果表的 QBER 只取 $k=\mu$。</p>
+    <p>记 Alice 和 Bob 独立选择 X 基的概率为 $q_{A}$ 和 $q_{B}$。两人同时选择指定基的概率分别为 $P_X=q_Aq_B$、$P_Z=(1-q_A)(1-q_B)$。若两人各以 50% 的概率选 X，信号态发送概率也为 50%，那么每 1 000 次发射平均有 125 次属于 X 基信号态，另有 125 次属于 Z 基信号态。这时还没有考虑光子损耗。</p>
     <h4>2. 信号光产生点击的概率有多大？</h4>
-    <p>总效率 η<sub>sys</sub> 表示单个发射光子经过信道、接收光路和软件时间窗后产生有效信号点击的概率。ℒ 是用正数表示的信道衰减量（dB），10<sup>−ℒ/10</sup> 是对应的透射率。η<sub>Bob</sub> 为接收光学、耦合、滤波和探测效率的乘积。</p>
-    <div class="qkd-equation" aria-label="系统总效率只计一次窗口通过率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>η</mi><mtext>sys</mtext></msub><mo>=</mo><msup><mn>10</mn><mfrac><mrow><mo>−</mo><mi>𝓛</mi></mrow><mn>10</mn></mfrac></msup><msub><mi>η</mi><mtext>Bob</mtext></msub><msub><mi>η</mi><mtext>win</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\eta_{\mathrm{sys}}=10^{-\mathcal L/10}\eta_{\mathrm{Bob}}\eta_{\mathrm{win}}</annotation></semantics></math></div>
-    <p>η<sub>win</sub> 是信号到达时间落入软件窗内的比例。自动模式假设到达时间服从高斯分布，窗口中心与峰值对齐。对窗口内的概率密度积分可得下式，其中 erf 为误差函数，Δt<sub>gate</sub> 是窗口全宽，FWHM 是时间分布的半高全宽，两者使用相同单位。手动模式直接使用填写的窗口效率。</p>
-    <div class="qkd-equation" aria-label="高斯时间窗通过率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>η</mi><mtext>win</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">erf</mi><mrow><mo>(</mo><mfrac><mrow><msub><mi>Δt</mi><mtext>gate</mtext></msub><msqrt><mrow><mi mathvariant="normal">ln</mi><mn>2</mn></mrow></msqrt></mrow><mi mathvariant="normal">FWHM</mi></mfrac><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\eta_{\mathrm{win}}=\operatorname{erf}\!\left(\frac{\Delta t_{\mathrm{gate}}\sqrt{\ln 2}}{\mathrm{FWHM}}\right)</annotation></semantics></math></div>
-    <p>弱相干脉冲的光子数服从泊松分布。每个光子独立地以 η<sub>sys</sub> 的概率被探测后，探测到的信号光子数仍服从泊松分布，均值为 η<sub>sys</sub>k。零个信号光子的概率为 exp(−η<sub>sys</sub>k)。阈值探测器只区分有无点击，因此至少一次信号点击的概率为</p>
-    <div class="qkd-equation"><i>S</i><sub>k</sub> = 1 − exp(−η<sub>sys</sub>k).</div>
-    <p>例如 μ = 0.4、总效率为 1% 时，信号点击概率约为 0.3992%。这里的 S<sub>k</sub> 可以对任意光强计算，下标 k 用来区分光强档。</p>
+    <p>总效率 $\eta_{\mathrm{sys}}$ 表示单个发射光子经过信道、接收光路和软件时间窗后产生有效信号点击的概率。$\mathcal L$ 是用正数表示的信道衰减量（dB），$10^{-\mathcal L/10}$ 是对应的透射率。$\eta_{\mathrm{Bob}}$ 为接收光学、耦合、滤波和探测效率的乘积。</p>
+    <div class="qkd-equation" aria-label="系统总效率只计一次窗口通过率">$$\eta_{\mathrm{sys}}=10^{-\mathcal L/10}\eta_{\mathrm{Bob}}\eta_{\mathrm{win}}$$</div>
+    <p>$\eta_{\mathrm{win}}$ 是信号到达时间落入软件窗内的比例。自动模式假设到达时间服从高斯分布，窗口中心与峰值对齐。对窗口内的概率密度积分可得下式，其中 erf 为误差函数，$\Delta t_{\mathrm{gate}}$ 是窗口全宽，FWHM 是时间分布的半高全宽，两者使用相同单位。手动模式直接使用填写的窗口效率。</p>
+    <div class="qkd-equation" aria-label="高斯时间窗通过率">$$\eta_{\mathrm{win}}=\operatorname{erf}\!\left(\frac{\Delta t_{\mathrm{gate}}\sqrt{\ln 2}}{\mathrm{FWHM}}\right)$$</div>
+    <p>弱相干脉冲的光子数服从泊松分布。每个光子独立地以 $\eta_{\mathrm{sys}}$ 的概率被探测后，探测到的信号光子数仍服从泊松分布，均值为 $\eta_{\mathrm{sys}}k$。零个信号光子的概率为 $\exp(-\eta_{\mathrm{sys}}k)$。阈值探测器只区分有无点击，因此至少一次信号点击的概率为</p>
+    <div class="qkd-equation">$$S_k=1-\exp(-\eta_{\mathrm{sys}}k)$$</div>
+    <p>例如 $\mu=0.4$、总效率为 1% 时，信号点击概率约为 0.3992%。这里的 $S_{k}$ 可以对任意光强计算，下标 $k$ 用来区分光强档。</p>
     <h4>3. 怎样把暗计数和背景光计入探测概率？</h4>
-    <p>每个基有两个输出通道，分别对应比特 0 和 1。d<sub>B0</sub>、d<sub>B1</sub> 是各通道的暗计数率加上四通道总背景计数率的四分之一，单位为次/秒。假设噪声均匀到达且单窗内很少出现多次点击，用计数率乘以窗宽（秒）近似单窗概率。下式取两通道平均，所以 p<sub>dc,B</sub> 是<strong>单通道</strong>的平均噪声概率。</p>
-    <div class="qkd-equation" aria-label="每基平均单通道暗计数概率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>p</mi><mtext>dc,B</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>d</mi><mtext>B0</mtext></msub><mo>+</mo><msub><mi>d</mi><mtext>B1</mtext></msub></mrow><mn>2</mn></mfrac><msub><mi>Δt</mi><mtext>gate</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">p_{\mathrm{dc},B}=\frac{d_{B0}+d_{B1}}2\Delta t_{\mathrm{gate}}</annotation></semantics></math></div>
-    <p>两个通道合起来的噪声点击概率约为 2p<sub>dc,B</sub>。信号和噪声可能同时出现，直接相加会重复计数。假设二者独立，先算两者都没有的概率，再用 1 减去它。最后乘以选中该基及光强的概率 P<sub>B</sub>p<sub>k</sub>，得到每次发射贡献给这一栏的初始点击概率 D<sub>B,k</sub>。</p>
-    <div class="qkd-equation" aria-label="死时间修正前的匹配基探测概率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>D</mi><mtext>B,k</mtext></msub><mo>=</mo><msub><mi>P</mi><mtext>B</mtext></msub><msub><mi>p</mi><mi>k</mi></msub><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>p</mi><mtext>dc,B</mtext></msub></mrow><mo>)</mo></mrow><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>η</mi><mtext>sys</mtext></msub><mi>k</mi></mrow></msup></mrow><mo>]</mo></mrow></mrow></mrow><annotation encoding="application/x-tex">D_{B,k}=P_Bp_k[1-(1-2p_{\mathrm{dc},B})e^{-\eta_{\mathrm{sys}}k}]</annotation></semantics></math></div>
-    <p>例如两个通道各有 100 次/秒噪声，窗宽为 320 ps，则 p<sub>dc,B</sub> = 100 × 320 × 10<sup>−12</sup> = 3.2 × 10<sup>−8</sup>。当信道损耗增大时，光子点击减少，这部分噪声仍在，因此它在点击中所占比例会上升。</p>
-    <h4>4. 后脉冲衰减时间 τ 怎么填？</h4>
-    <p>雪崩探测器的一次雪崩可能使载流子被缺陷俘获。载流子稍后释放时，可能再次触发雪崩，形成后脉冲。用 p<sub>ap,0</sub> 表示在探测器自身工作条件固定、未追加 TDC 屏蔽时，每次初始点击产生后脉冲的概率。输入 0.02 表示 2%。</p>
+    <p>每个基有两个输出通道，分别对应比特 0 和 1。$d_{B0}$、$d_{B1}$ 是各通道的暗计数率加上四通道总背景计数率的四分之一，单位为次/秒。假设噪声均匀到达且单窗内很少出现多次点击，用计数率乘以窗宽（秒）近似单窗概率。下式取两通道平均，所以 $p_{\mathrm{dc},B}$ 是<strong>单通道</strong>的平均噪声概率。</p>
+    <div class="qkd-equation" aria-label="每基平均单通道暗计数概率">$$p_{\mathrm{dc},B}=\frac{d_{B0}+d_{B1}}2\Delta t_{\mathrm{gate}}$$</div>
+    <p>两个通道合起来的噪声点击概率约为 $2p_{\mathrm{dc},B}$。信号和噪声可能同时出现，直接相加会重复计数。假设二者独立，先算两者都没有的概率，再用 1 减去它。最后乘以选中该基及光强的概率 $P_Bp_k$，得到每次发射贡献给这一栏的初始点击概率 $D_{B,k}$。</p>
+    <div class="qkd-equation" aria-label="死时间修正前的匹配基探测概率">$$D_{B,k}=P_Bp_k[1-(1-2p_{\mathrm{dc},B})e^{-\eta_{\mathrm{sys}}k}]$$</div>
+    <p>例如两个通道各有 100 次/秒噪声，窗宽为 320 ps，则 $p_{\mathrm{dc},B}=100\times320\times10^{-12}=3.2\times10^{-8}$。当信道损耗增大时，光子点击减少，这部分噪声仍在，因此它在点击中所占比例会上升。</p>
+    <h4>4. 后脉冲衰减时间 $\tau$ 怎么填？</h4>
+    <p>雪崩探测器的一次雪崩可能使载流子被缺陷俘获。载流子稍后释放时，可能再次触发雪崩，形成后脉冲。用 $p_{\mathrm{ap},0}$ 表示在探测器自身工作条件固定、未追加 TDC 屏蔽时，每次初始点击产生后脉冲的概率。输入 0.02 表示 2%。</p>
     <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>时间量</th><th>含义</th><th>怎样确定</th></tr></thead><tbody>
-    <tr><td>Δt<sub>gate</sub>（ps）</td><td>每个脉冲的接收时间窗</td><td>根据到达时间峰宽选择。缩窄窗口会减少噪声，也可能丢失信号。</td></tr>
-    <tr><td>t<sub>mask</sub>（ns）</td><td>一次点击后，TDC 暂停记录的时长</td><td>填实际屏蔽设置。10 μs 填 10 000 ns。被屏蔽的事件仍可能在探测器内发生。</td></tr>
-    <tr><td>τ（tau，ns）</td><td>后脉冲延迟分布的特征衰减时间</td><td>在单指数近似下，屏蔽时长每增加一个 τ，剩余后脉冲降至此前的 1/e，约 36.8%。</td></tr>
+    <tr><td>$\Delta t_{\mathrm{gate}}$（ps）</td><td>每个脉冲的接收时间窗</td><td>根据到达时间峰宽选择。缩窄窗口会减少噪声，也可能丢失信号。</td></tr>
+    <tr><td>$t_{\mathrm{mask}}$（ns）</td><td>一次点击后，TDC 暂停记录的时长</td><td>填实际屏蔽设置。$10\,\mu\mathrm{s}$ 填 10 000 ns。被屏蔽的事件仍可能在探测器内发生。</td></tr>
+    <tr><td>$\tau$（tau，ns）</td><td>后脉冲延迟分布的特征衰减时间</td><td>在单指数近似下，屏蔽时长每增加一个 $\tau$，剩余后脉冲降至此前的 $\frac{1}{e}$，约 36.8%。</td></tr>
     </tbody></table></div>
-    <p>若后脉冲相对初始点击的延迟 t 服从指数分布，概率密度为 exp(−t/τ)/τ（t ≥ 0）。从 t<sub>mask</sub> 积分到无穷大，就得到落在屏蔽窗之后的比例。乘以零屏蔽概率，得到模型采用的有效后脉冲概率。</p>
-    <div class="qkd-equation" aria-label="屏蔽后保留的后脉冲概率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mtext>ap,eff</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>ap,0</mtext></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>t</mi><mtext>mask</mtext></msub><mo>/</mo><mi>τ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p_{\mathrm{ap,eff}}=p_{\mathrm{ap,0}}e^{-t_{\mathrm{mask}}/\tau}</annotation></semantics></math></div>
-    <p><strong>有延迟直方图时</strong>，在相同温度、偏压和探测器恢复设置下，扣除随机符合本底后，对后脉冲尾部做指数拟合。也可在两个屏蔽时长 t₁、t₂ 下测得剩余概率 p₁、p₂，用 τ = (t₂ − t₁) / ln(p₁/p₂) 估计，要求 t₂ &gt; t₁ 且 p₁ &gt; p₂ &gt; 0。只有一个概率值无法同时确定 τ 和零屏蔽概率。</p>
-    <p><strong>只有当前屏蔽设置下的实测概率时</strong>，把该概率直接填入后脉冲概率框，并将 τ 设为 0。这里的 0 是关闭指数换算的开关，改变屏蔽时长后需要重新填写实测概率。默认 1 000 ns 仅供演示。若衰减曲线包含多个时间尺度，单指数拟合在长延迟处可能偏差较大。</p>
+    <p>若后脉冲相对初始点击的延迟 $t$ 服从指数分布，概率密度为 $\frac{1}{\tau}\exp(-t/\tau)$（$t\ge0$）。从 $t_{\mathrm{mask}}$ 积分到无穷大，就得到落在屏蔽窗之后的比例。乘以零屏蔽概率，得到模型采用的有效后脉冲概率。</p>
+    <div class="qkd-equation" aria-label="屏蔽后保留的后脉冲概率">$$p_{\mathrm{ap,eff}}=p_{\mathrm{ap},0}e^{-t_{\mathrm{mask}}/\tau}$$</div>
+    <p><strong>有延迟直方图时</strong>，在相同温度、偏压和探测器恢复设置下，扣除随机符合本底后，对后脉冲尾部做指数拟合。也可在两个屏蔽时长 $t_1$、$t_2$ 下测得剩余概率 $p_1$、$p_2$，用 $\tau=\frac{t_2-t_1}{\ln(p_1/p_2)}$ 估计，要求 $t_2\gt t_1$ 且 $p_1\gt p_2\gt0$。只有一个概率值无法同时确定 $\tau$ 和零屏蔽概率。</p>
+    <p><strong>只有当前屏蔽设置下的实测概率时</strong>，把该概率直接填入后脉冲概率框，并将 $\tau$ 设为 0。这里的 0 是关闭指数换算的开关，改变屏蔽时长后需要重新填写实测概率。默认 1 000 ns 仅供演示。若衰减曲线包含多个时间尺度，单指数拟合在长延迟处可能偏差较大。</p>
     <h4>5. 从点击概率到实际记录的计数</h4>
-    <p>以下简记 a = p<sub>ap,eff</sub>。每个初始点击平均增加 a 个可记录的后脉冲，因此把初始点击量乘以 1 + a。模型将后脉冲归入触发它的基和光强，忽略后脉冲再次触发后脉冲的情况。</p>
-    <p>记 f 为每秒发射脉冲数。对三档光强求和，得到该匹配基屏蔽修正前的计数率 λ<sub>B</sub> = f(1 + a)∑<sub>k</sub>D<sub>B,k</sub>。假设屏蔽期间的点击不会延长屏蔽，平均每记录一次点击需要等待 1/λ<sub>B</sub>，随后再屏蔽 t<sub>mask</sub> 秒。由此得到可用时间比例 C<sub>dt,B</sub>。</p>
-    <div class="qkd-equation" aria-label="每基有效屏蔽时间修正"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>C</mi><mtext>dt,B</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>f</mi><msub><mi>t</mi><mtext>mask</mtext></msub><mrow><mo>(</mo><mrow><mn>1</mn><mo>+</mo><msub><mi>p</mi><mtext>ap,eff</mtext></msub></mrow><mo>)</mo></mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>D</mi><mtext>B,k</mtext></msub></mrow></mfrac></mrow></mrow><annotation encoding="application/x-tex">C_{\mathrm{dt},B}=\frac1{1+ft_{\mathrm{mask}}(1+p_{\mathrm{ap,eff}})\sum_kD_{B,k}}</annotation></semantics></math></div>
-    <p>两个修正作用不同。指数项描述后脉冲有多少能避开触发它的那次屏蔽，C<sub>dt,B</sub> 近似描述接收端忙碌造成的整体计数损失。对 N 次发射，公开抽样前的预计点击数为</p>
-    <div class="qkd-equation">n<sub>B,k</sub> = N C<sub>dt,B</sub> (1 + a) D<sub>B,k</sub>.</div>
-    <p>表中 X、Z 两栏采用每个匹配基共用一个死时间修正的近似。页面的 Bob 总计数还包括选基不匹配的点击，计算时把 P<sub>B</sub> 换成 Bob 单方选择该基的概率，重新计算各基负载和死时间修正后相加。因此不能把表中两栏相加当作接收机总计数率。</p>
+    <p>以下简记 $a=p_{\mathrm{ap,eff}}$。每个初始点击平均增加 $a$ 个可记录的后脉冲，因此把初始点击量乘以 $1+a$。模型将后脉冲归入触发它的基和光强，忽略后脉冲再次触发后脉冲的情况。</p>
+    <p>记 $f$ 为每秒发射脉冲数。对三档光强求和，得到该匹配基屏蔽修正前的计数率 $\lambda_B=f(1+a)\sum_k D_{B,k}$。假设屏蔽期间的点击不会延长屏蔽，平均每记录一次点击需要等待 $1/\lambda_B$，随后再屏蔽 $t_{\mathrm{mask}}$ 秒。由此得到可用时间比例 $C_{\mathrm{dt},B}$。</p>
+    <div class="qkd-equation" aria-label="每基有效屏蔽时间修正">$$C_{\mathrm{dt},B}=\frac1{1+ft_{\mathrm{mask}}(1+p_{\mathrm{ap,eff}})\sum_kD_{B,k}}$$</div>
+    <p>两个修正作用不同。指数项描述后脉冲有多少能避开触发它的那次屏蔽，$C_{\mathrm{dt},B}$ 近似描述接收端忙碌造成的整体计数损失。对 $N$ 次发射，公开抽样前的预计点击数为</p>
+    <div class="qkd-equation">$$n_{B,k}=N C_{\mathrm{dt},B}(1+a)D_{B,k}$$</div>
+    <p>表中 X、Z 两栏采用每个匹配基共用一个死时间修正的近似。页面的 Bob 总计数还包括选基不匹配的点击，计算时把 $P_{B}$ 换成 Bob 单方选择该基的概率，重新计算各基负载和死时间修正后相加。因此不能把表中两栏相加当作接收机总计数率。</p>
     <h4>6. 哪些点击会判错？</h4>
-    <p>e<sub>B</sub> 是对应基的失配误码率，表示真实信号光被判为错误比特的概率。用 m<sub>B,k</sub> 表示预计错误数。下面三项均按每次发射计算，最后一起乘以发射次数和可用时间比例。</p>
+    <p>$e_{B}$ 是对应基的失配误码率，表示真实信号光被判为错误比特的概率。用 $m_{B,k}$ 表示预计错误数。下面三项均按每次发射计算，最后一起乘以发射次数和可用时间比例。</p>
     <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>误码来源</th><th>每次发射的错误贡献</th><th>原因</th></tr></thead><tbody>
-    <tr><td>信号失配</td><td>P<sub>B</sub>p<sub>k</sub> e<sub>B</sub>S<sub>k</sub></td><td>只有发生信号点击，才有可能因偏振失配等因素判错。</td></tr>
-    <tr><td>暗计数与背景</td><td>P<sub>B</sub>p<sub>k</sub> p<sub>dc,B</sub></td><td>随机噪声与发送比特无关，平均一半判错。两通道噪声概率乘 1/2，恰好留下单通道平均值。</td></tr>
-    <tr><td>后脉冲</td><td>a D<sub>B,k</sub> / 2</td><td>假设后脉冲与当前发送比特无关，因此平均一半判错。D 已包含选基和光强概率。</td></tr>
+    <tr><td>信号失配</td><td>$P_Bp_k e_B S_k$</td><td>只有发生信号点击，才有可能因偏振失配等因素判错。</td></tr>
+    <tr><td>暗计数与背景</td><td>$P_Bp_k p_{\mathrm{dc},B}$</td><td>随机噪声与发送比特无关，平均一半判错。两通道噪声概率乘 $\frac{1}{2}$，恰好留下单通道平均值。</td></tr>
+    <tr><td>后脉冲</td><td>$\frac{a D_{B,k}}{2}$</td><td>假设后脉冲与当前发送比特无关，因此平均一半判错。$D_{B,k}$ 已包含选基和光强概率。</td></tr>
     </tbody></table></div>
-    <div class="qkd-equation">m<sub>B,k</sub> = N C<sub>dt,B</sub> [P<sub>B</sub>p<sub>k</sub>(e<sub>B</sub>S<sub>k</sub> + p<sub>dc,B</sub>) + a D<sub>B,k</sub>/2].</div>
+    <div class="qkd-equation">$$m_{B,k}=N C_{\mathrm{dt},B}\left[P_Bp_k(e_B S_k+p_{\mathrm{dc},B})+\frac{aD_{B,k}}{2}\right]$$</div>
     <p>误码分子采用低点击概率下的加和近似，未逐事件处理信号与噪声同时点击、双击判决或四通道独立恢复。在高背景或接近饱和时，应结合实测计数检查这一近似。</p>
-    <div class="qkd-equation">QBER<sub>B</sub> = m<sub>B,μ</sub> / n<sub>B,μ</sub>.</div>
-    <p>对同一基的信号态，N、C<sub>dt,B</sub> 和随机抽样后的保留比例在分子分母中相消。屏蔽时间仍能通过 a 改变 QBER。若没有信号态点击，比例无定义，页面用 0 占位。这里计算的是信号态比特误码率，后面的单光子误码上界和相位误码上界还包含统计估计。</p>
-    <p><strong>算例。</strong>令失配、暗计数和背景均为零，且有信号点击，此时 QBER = a / [2(1 + a)]。若每 10 000 次初始点击带来 200 次后脉冲，预计错 100 次，因而 QBER = 100 / 10 200 ≈ 0.9804%。若再设置 t<sub>mask</sub> = 10 μs、τ = 1 μs，a 降至 0.02 exp(−10) ≈ 9.08 × 10<sup>−7</sup>，QBER 约为 0.0000454%。这组数值只说明参数如何影响结果。</p>
+    <div class="qkd-equation">$$\mathrm{QBER}_B=\frac{m_{B,\mu}}{n_{B,\mu}}$$</div>
+    <p>对同一基的信号态，$N$、$C_{\mathrm{dt},B}$ 和随机抽样后的保留比例在分子分母中相消。屏蔽时间仍能通过 $a$ 改变 QBER。若没有信号态点击，比例无定义，页面用 0 占位。这里计算的是信号态比特误码率，后面的单光子误码上界和相位误码上界还包含统计估计。</p>
+    <p><strong>算例。</strong>令失配、暗计数和背景均为零，且有信号点击，此时 $\mathrm{QBER}=\frac{a}{2(1+a)}$。若每 10 000 次初始点击带来 200 次后脉冲，预计错 100 次，因而 $\mathrm{QBER}=\frac{100}{10200}\approx0.9804\%$。若再设置 $t_{\mathrm{mask}}=10\,\mu\mathrm{s}$、$\tau=1\,\mu\mathrm{s}$，$a$ 降至 $0.02\exp(-10)\approx9.08\times10^{-7}$，QBER 约为 $0.0000454\%$。这组数值只说明参数如何影响结果。</p>
     <p>相关读物有 Ma 等的 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/quant-ph/0503005">Practical decoy state for quantum key distribution</a>（增益与误码模型）和 <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8194288/">Calibration of free-space and fiber-coupled single-photon detectors</a>（探测器标定）。本页的 TDC 屏蔽与后脉冲处理采用上述简化假设。</p>
     <h4>当前点 S / D 光强优化</h4>
     <p>搜索直接调用本页同一有限码长成码函数，固定真空态光强、发送概率和其余实验参数。采用粗搜索与多起点局部细化，每次最多评估 500 组，搜索时间预算约 1.5 秒，并分批让出浏览器执行时间。始终包含原配置，返回结果的每秒成码率不低于原配置；未找到正密钥时不提供可应用的光强。结果是在指定范围与预算内找到的较优解，不保证全局最优。</p>
     <h4>公开抽样与保留计数</h4>
-    <div class="qkd-equation" aria-label="均匀公开抽样后的计数"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>n</mi><mtext>keep</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><msub><mi>n</mi><mtext>det</mtext></msub><mo>,</mo><mspace width="1em"></mspace><msub><mi>m</mi><mtext>keep</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><msub><mi>m</mi><mtext>det</mtext></msub></mrow></math></div>
-    <p>其中 s 为输入百分数除以 100，n 和 m 分别是各基、各强度的探测计数与错误计数。使用保留数据重新计算 Chernoff 界、单光子界、相位误码界和纠错泄露；不在最终密钥长度上再乘保留比例。抽样发生在探测之后，不改变探测器负载和死时间修正。固定保留块大小时，抽样比例会影响凑齐整块所需的发送量与时间，成码率按完整积累时长归一化。这里使用均匀随机抽样的模型均值，未模拟抽样 QBER 选择 LDPC 矩阵的过程。0% 表示不公开抽样。</p>
+    <div class="qkd-equation" aria-label="均匀公开抽样后的计数">$$n_{\mathrm{keep}}=(1-s)n_{\mathrm{det}},\qquad m_{\mathrm{keep}}=(1-s)m_{\mathrm{det}}$$</div>
+    <p>其中 $s$ 为输入百分数除以 100，$n$ 和 $m$ 分别是各基、各强度的探测计数与错误计数。使用保留数据重新计算 Chernoff 界、单光子界、相位误码界和纠错泄露；不在最终密钥长度上再乘保留比例。抽样发生在探测之后，不改变探测器负载和死时间修正。固定保留块大小时，抽样比例会影响凑齐整块所需的发送量与时间，成码率按完整积累时长归一化。这里使用均匀随机抽样的模型均值，未模拟抽样 QBER 选择 LDPC 矩阵的过程。0% 表示不公开抽样。</p>
     <h4>密钥长度与成码率</h4>
-<div class="qkd-equation" aria-label="有限码长密钥表达式"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>B</mi><mo>∈</mo><mo>{</mo><mi>X</mi><mo>,</mo><mi>Z</mi><mo>}</mo></mrow></munder><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">h</mi><mrow><mo>(</mo><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup><mo>)</mo></mrow></mrow></mrow><mo>]</mo></mrow><mo>−</mo><msub><mi>λ</mi><mtext>EC</mtext></msub><mo>−</mo><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\ell_{\mathrm{raw}}=\sum_{B\in\{X,Z\}}n_{B,1}^{L}[1-h(\phi_B^{U})]-\lambda_{\mathrm{EC}}-\Delta_{\mathrm{sec}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="最终非负整数密钥长度"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>ℓ</mi><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mo>⌊</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub><mo>,</mo><msub><mi>ℓ</mi><mtext>raw</mtext></msub></mrow><mo>)</mo></mrow></mrow><mo>⌋</mo></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">\ell=\max\{0,\lfloor\min(n_{X,S}+n_{Z,S},\ell_{\mathrm{raw}})\rfloor\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="每脉冲成码率与每秒成码率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi>r</mi><mo>=</mo><mfrac><mi>ℓ</mi><mi>N</mi></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mi>ℓ</mi></mrow><mi>N</mi></mfrac></mrow></mrow><annotation encoding="application/x-tex">r=\frac{\ell}{N},\qquad R=\frac{f\ell}{N}</annotation></semantics></math></div>    <p>其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>n</mi><mrow><mi>B</mi><mo>,</mo><mn>1</mn></mrow><mi>L</mi></msubsup></mrow><annotation encoding="application/x-tex">n_{B,1}^{L}</annotation></semantics></math> 是扣除公开样本后，本基信号态单光子实际计数下界，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow><annotation encoding="application/x-tex">\phi_B^{U}</annotation></semantics></math> 是相位误码率上界；<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math> 的单位是 bit/pulse，<math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> 的单位是 bit/s。单光子错误数上界使用本基信号态总错误数。</p>
-<div class="qkd-equation" aria-label="密钥长度安全修正项"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>2</mn><msub><mi>ε</mi><mtext>cor</mtext></msub></mfrac></mrow><mo>+</mo><mn>4</mn><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mfrac><mn>1</mn><mrow><msqrt><mn>2</mn></msqrt><msub><mi>ε</mi><mtext>PA</mtext></msub><mover><mi>ε</mi><mo>^</mo></mover></mrow></mfrac></mrow></mrow></mrow><annotation encoding="application/x-tex">\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}</annotation></semantics></math></div>    <h4>密钥公式中的符号</h4>
+<div class="qkd-equation" aria-label="有限码长密钥表达式">$$\ell_{\mathrm{raw}}=\sum_{B\in\{X,Z\}}n_{B,1}^{L}[1-h(\phi_B^{U})]-\lambda_{\mathrm{EC}}-\Delta_{\mathrm{sec}}$$</div><div class="qkd-equation" aria-label="最终非负整数密钥长度">$$\ell=\max\{0,\lfloor\min(n_{X,S}+n_{Z,S},\ell_{\mathrm{raw}})\rfloor\}$$</div><div class="qkd-equation" aria-label="每脉冲成码率与每秒成码率">$$r=\frac{\ell}{N},\qquad R=\frac{f\ell}{N}$$</div>    <p>其中 $n_{B,1}^{L}$ 是扣除公开样本后，本基信号态单光子实际计数下界，$\phi_B^{U}$ 是相位误码率上界；$r$ 的单位是 bit/pulse，$R$ 的单位是 bit/s。单光子错误数上界使用本基信号态总错误数。</p>
+<div class="qkd-equation" aria-label="密钥长度安全修正项">$$\Delta_{\mathrm{sec}}=2\log_2\frac{2}{\varepsilon_{\mathrm{cor}}}+4\log_2\frac{1}{\sqrt{2}\,\varepsilon_{\mathrm{PA}}\hat\varepsilon}$$</div>    <h4>密钥公式中的符号</h4>
     <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>符号</th><th>含义</th><th>单位／说明</th></tr></thead><tbody>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi></mrow></math></td><td>基矢标签</td><td>X 或 Z；下标 S 表示信号态，下标 1 表示单光子。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>n</mi><mtext>X,S</mtext></msub><mo>,</mo><msub><mi>n</mi><mtext>Z,S</mtext></msub></mrow></mrow></math></td><td>各基信号态保留计数</td><td>bit；已扣除公开样本，两基合计等于隐私放大输入块大小。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>n</mi><mtext>B,1</mtext><mi>L</mi></msubsup></mrow></math></td><td>当前块实际单光子数下界</td><td>bit；上标 L 为下界，上标 U 为上界。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>φ</mi><mi>B</mi><mi>U</mi></msubsup></mrow></math></td><td>单光子相位误码率上界</td><td>无量纲；由另一基的单光子比特误码上界及抽样余量估计，与 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math> 不是同一物理量。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></math></td><td>二元熵函数</td><td>对数底为 2，表示相位误码对应的隐私代价。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>λ</mi><mtext>EC</mtext></msub></mrow></math></td><td>整块纠错泄露量</td><td>bit；本页用纠错效率、信号计数与 QBER 估算，在最终输出长度中扣除一次。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Δ</mi><mtext>sec</mtext></msub></mrow></math></td><td>显式安全修正</td><td>bit；由正确性、隐私放大和熵辅助参数给出，不包括统计界造成的间接密钥损失。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ℓ</mi><mtext>raw</mtext></msub><mo>,</mo><mi>ℓ</mi></mrow></mrow></math></td><td>未截断长度、最终输出长度</td><td>bit；最终长度取非负整数，并不超过输入信号比特数。</td></tr>
-    <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>N</mi><mo>,</mo><mi>f</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>R</mi></mrow></mrow></math></td><td>发送脉冲数、重频及成码率</td><td>N 为 pulse，f 为 pulse/s，r 为 bit/pulse，R 为 bit/s。</td></tr>
+    <tr><td>$B$</td><td>基矢标签</td><td>X 或 Z；下标 S 表示信号态，下标 1 表示单光子。</td></tr>
+    <tr><td>$n_{X,S},n_{Z,S}$</td><td>各基信号态保留计数</td><td>bit；已扣除公开样本，两基合计等于隐私放大输入块大小。</td></tr>
+    <tr><td>$n_{B,1}^{L}$</td><td>当前块实际单光子数下界</td><td>bit；上标 $L$ 为下界，上标 $U$ 为上界。</td></tr>
+    <tr><td>$\phi_B^{U}$</td><td>单光子相位误码率上界</td><td>无量纲；由另一基的单光子比特误码上界及抽样余量估计，与 $\xi_{\mathrm{ph}}$ 不是同一物理量。</td></tr>
+    <tr><td>$h(x)$</td><td>二元熵函数</td><td>对数底为 2，表示相位误码对应的隐私代价。</td></tr>
+    <tr><td>$\lambda_{\mathrm{EC}}$</td><td>整块纠错泄露量</td><td>bit；本页用纠错效率、信号计数与 QBER 估算，在最终输出长度中扣除一次。</td></tr>
+    <tr><td>$\Delta_{\mathrm{sec}}$</td><td>显式安全修正</td><td>bit；由正确性、隐私放大和熵辅助参数给出，不包括统计界造成的间接密钥损失。</td></tr>
+    <tr><td>$\ell_{\mathrm{raw}},\ell$</td><td>未截断长度、最终输出长度</td><td>bit；最终长度取非负整数，并不超过输入信号比特数。</td></tr>
+    <tr><td>$N,f,r,R$</td><td>发送脉冲数、重频及成码率</td><td>$N$ 为 pulse，$f$ 为 pulse/s，$r$ 为 bit/pulse，$R$ 为 bit/s。</td></tr>
     </tbody></table></div>
     <h4>分块与积累时间</h4>
     <p>隐私放大输入块默认 500000 bit，固定为 X/Z 两基信号态匹配并扣除公开抽样后的保留比特合计。诱骗态和真空态统计取自同一积累时段，不加入隐私放大输入。每个扫描点分别计算完整块的有限码长界和安全修正。</p>
-    <div class="qkd-equation" aria-label="固定隐私放大块积累时间"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mtext>block</mtext></msub><mo>=</mo><mfrac><msub><mi>M</mi><mtext>PA</mtext></msub><msub><mi>C</mi><mtext>target</mtext></msub></mfrac><mo>,</mo><mspace width="1em"></mspace><msub><mi>N</mi><mtext>block</mtext></msub><mo>=</mo><mi>f</mi><msub><mi>T</mi><mtext>block</mtext></msub><mo>,</mo><mspace width="1em"></mspace><mi>R</mi><mo>=</mo><mfrac><mi>ℓ</mi><msub><mi>T</mi><mtext>block</mtext></msub></mfrac></mrow></math></div>
-    <p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mtext>PA</mtext></msub></mrow></math> 为隐私放大输入块大小，单位 bit；<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>target</mtext></msub></mrow></math> 为公开抽样后保留信号比特的计数率，单位 bit/s。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>X,S</mtext></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>C</mi><mtext>Z,S</mtext></msub></mrow></math> 分别为抽样前 X、Z 匹配基信号计数率，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi></mrow></math> 为公开抽样比例。</p>
-<div class="qkd-equation" aria-label="保留信号比特的计数率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>C</mi><mtext>target</mtext></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><mo>(</mo><msub><mi>C</mi><mtext>X,S</mtext></msub><mo>+</mo><msub><mi>C</mi><mtext>Z,S</mtext></msub><mo>)</mo></mrow></mrow></math></div>
-    <p>发送脉冲数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math> 与积累时间自动计算。纠错成功后保留数据长度不因公开校验信息而直接缩短；整块纠错泄露量在最终输出长度公式中统一扣除。当前曲线假设纠错成功，不模拟 LDPC 失败、处理和通信等待、认证开销及实验结束时不足整块的数据舍弃。各安全参数按单个成钥块解释。</p>
+    <div class="qkd-equation" aria-label="固定隐私放大块积累时间">$$T_{\mathrm{block}}=\frac{M_{\mathrm{PA}}}{C_{\mathrm{target}}},\qquad N_{\mathrm{block}}=fT_{\mathrm{block}},\qquad R=\frac{\ell}{T_{\mathrm{block}}}$$</div>
+    <p>$M_{\mathrm{PA}}$ 为隐私放大输入块大小，单位 bit；$C_{\mathrm{target}}$ 为公开抽样后保留信号比特的计数率，单位 bit/s。$C_{X,S}$、$C_{Z,S}$ 分别为抽样前 X、Z 匹配基信号计数率，$s$ 为公开抽样比例。</p>
+<div class="qkd-equation" aria-label="保留信号比特的计数率">$$C_{\mathrm{target}}=(1-s)(C_{X,S}+C_{Z,S})$$</div>
+    <p>发送脉冲数 $N$ 与积累时间自动计算。纠错成功后保留数据长度不因公开校验信息而直接缩短；整块纠错泄露量在最终输出长度公式中统一扣除。当前曲线假设纠错成功，不模拟 LDPC 失败、处理和通信等待、认证开销及实验结束时不足整块的数据舍弃。各安全参数按单个成钥块解释。</p>
     <h4 id="qkd-security-definitions">安全参数的定义与作用</h4>
-    <p>以下参数均无量纲，输入须严格大于 0、小于 1。它们是安全分析中的预算或辅助参数，与实验测得的 QBER、相位误码上界及 LDPC 块失败率不同。输入框中 1e-10 表示 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>10</mn><mn>-10</mn></msup></mrow></math>。</p>
-    <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>符号</th><th>页面参数</th><th>定义与计算作用</th></tr></thead><tbody><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub></mrow></math></td><td>Chernoff 单侧尾概率</td><td>单个单侧统计界的失败预算。分别用于“观测计数 → 期望计数界”和“单光子期望下界 → 当前块实际下界”。数值越小，统计约束通常越保守。</td></tr>
-<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math></td><td>相位误码统计参数</td><td>用于从另一基的单光子比特错误率推断本基的相位错误率上界。它控制随机抽样估计的安全余量，不是相位误码率本身，也不是探测器误码概率。</td></tr>
-<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover></mrow></math></td><td>熵辅助参数</td><td>光滑熵推导及链式法则使用的辅助预算。不是可直接观测的错误率，也不能简单当成一个独立物理故障事件的概率；它出现在最终安全修正中。</td></tr>
-<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>PA</mtext></msub></mrow></math></td><td>隐私放大参数</td><td>通用哈希提取安全密钥时分配的秘密性预算。它控制允许的非理想程度；不是输出／输入长度比例，也不是固定的“保留 20%”。</td></tr>
-<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></math></td><td>正确性参数</td><td>约束协议接受输出后双方密钥仍不一致的概率。检测出 LDPC 失败并丢弃的块不等同于这种未检出错误，因此它不是 LDPC 块失败率。</td></tr>
-<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub></mrow></math></td><td>秘密性参数</td><td>描述最终密钥与理想均匀、独立密钥的偏离预算。仅在统一分配模式中按本页所用的安全关系分配。</td></tr>
-<tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>total</mtext></msub></mrow></math></td><td>最终总安全参数</td><td>统一分配模式的组合安全预算，按本页两基处理的约定与秘密性、正确性参数联系。独立输入模式不从任意输入值自动推定这个总界。</td></tr></tbody></table></div>
-    <p><strong>独立输入模式：</strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub></mrow></math> 与 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub></mrow></math> 可以分别设置，数值不要求相等。更小的统计参数通常降低单光子数下界或提高相位误码上界；更小的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>PA</mtext></msub></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></math> 会增加显式安全扣减。此模式没有为任意独立参数组合推导总安全界，因此不报告一个推定的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ε</mi><mtext>total</mtext></msub></mrow></math>。</p>
-    <p>当前页面初始默认值为：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub><mo>=</mo><mn>5</mn><mo>×</mo><msup><mn>10</mn><mn>-8</mn></msup></mrow></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ξ</mi><mtext>ph</mtext></msub><mo>=</mo><mover accent="true"><mi>ε</mi><mo>^</mo></mover><mo>=</mo><msup><mn>10</mn><mn>-10</mn></msup></mrow></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ε</mi><mtext>cor</mtext></msub><mo>=</mo><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><msup><mn>2</mn><mn>-32</mn></msup></mrow></mrow></math>。浏览器保存的输入优先，修改后以输入框和导出配置为准。</p>
-    <h4>安全参数自动分配模式</h4><div class="qkd-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>ε</mi><mtext>total</mtext></msub><mo>=</mo><mn>2</mn><mo>(</mo><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>+</mo><msub><mi>ε</mi><mtext>cor</mtext></msub><mo>)</mo></mrow></math></div><div class="qkd-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mn>2</mn><mover accent="true"><mi>ε</mi><mo>^</mo></mover><mo>+</mo><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>+</mo><mn>4</mn><msqrt><mrow><mn>5</mn><mi>ξ</mi></mrow></msqrt></mrow></math></div>
-    <p>自动模式先由最终总预算求得秘密性预算，再分配熵辅助、隐私放大和统计参数。此时两种统计参数使用同一个 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ξ</mi></mrow></math>；该模式与上面的独立输入模式不同。</p>
-<div class="qkd-equation" aria-label="自动分配使用相同统计参数"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><msub><mi>ξ</mi><mtext>Ch</mtext></msub><mo>=</mo><msub><mi>ξ</mi><mtext>ph</mtext></msub><mo>=</mo><mi>ξ</mi></mrow></mrow></math></div>
-<div class="qkd-equation" aria-label="最终安全参数到秘密性参数的换算"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>total</mtext></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">\varepsilon_{\mathrm{sec}}=\frac{\varepsilon_{\mathrm{total}}}{2}-\varepsilon_{\mathrm{cor}}</annotation></semantics></math></div><div class="qkd-equation" aria-label="安全参数默认分配"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mover><mi>ε</mi><mo>^</mo></mover><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>4</mn></mfrac><mo>,</mo><mspace width="0.6em"></mspace><mi>ξ</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mn>5</mn></mfrac></mrow></mrow><annotation encoding="application/x-tex">\hat\varepsilon=\frac{\varepsilon_{\mathrm{sec}}}{8},\quad\varepsilon_{\mathrm{PA}}=\frac{\varepsilon_{\mathrm{sec}}}{4},\quad\xi=\frac{(\varepsilon_{\mathrm{sec}}/8)^2}{5}</annotation></semantics></math></div>    <p>未加入光强波动、实测计数输入或额外光源标定失效概率。</p>
+    <p>以下参数均无量纲，输入须严格大于 0、小于 1。它们是安全分析中的预算或辅助参数，与实验测得的 QBER、相位误码上界及 LDPC 块失败率不同。输入框中 1e-10 表示 $10^{-10}$。</p>
+    <div class="qkd-table-wrap"><table class="qkd-symbol-table"><thead><tr><th>符号</th><th>页面参数</th><th>定义与计算作用</th></tr></thead><tbody><tr><td>$\xi_{\mathrm{Ch}}$</td><td>Chernoff 单侧尾概率</td><td>单个单侧统计界的失败预算。分别用于“观测计数 → 期望计数界”和“单光子期望下界 → 当前块实际下界”。数值越小，统计约束通常越保守。</td></tr>
+<tr><td>$\xi_{\mathrm{ph}}$</td><td>相位误码统计参数</td><td>用于从另一基的单光子比特错误率推断本基的相位错误率上界。它控制随机抽样估计的安全余量，不是相位误码率本身，也不是探测器误码概率。</td></tr>
+<tr><td>$\hat{\varepsilon}$</td><td>熵辅助参数</td><td>光滑熵推导及链式法则使用的辅助预算。不是可直接观测的错误率，也不能简单当成一个独立物理故障事件的概率；它出现在最终安全修正中。</td></tr>
+<tr><td>$\varepsilon_{\mathrm{PA}}$</td><td>隐私放大参数</td><td>通用哈希提取安全密钥时分配的秘密性预算。它控制允许的非理想程度；不是输出／输入长度比例，也不是固定的“保留 20%”。</td></tr>
+<tr><td>$\varepsilon_{\mathrm{cor}}$</td><td>正确性参数</td><td>约束协议接受输出后双方密钥仍不一致的概率。检测出 LDPC 失败并丢弃的块不等同于这种未检出错误，因此它不是 LDPC 块失败率。</td></tr>
+<tr><td>$\varepsilon_{\mathrm{sec}}$</td><td>秘密性参数</td><td>描述最终密钥与理想均匀、独立密钥的偏离预算。仅在统一分配模式中按本页所用的安全关系分配。</td></tr>
+<tr><td>$\varepsilon_{\mathrm{total}}$</td><td>最终总安全参数</td><td>统一分配模式的组合安全预算，按本页两基处理的约定与秘密性、正确性参数联系。独立输入模式不从任意输入值自动推定这个总界。</td></tr></tbody></table></div>
+    <p><strong>独立输入模式：</strong>$\xi_{\mathrm{Ch}}$ 与 $\xi_{\mathrm{ph}}$ 可以分别设置，数值不要求相等。更小的统计参数通常降低单光子数下界或提高相位误码上界；更小的 $\hat{\varepsilon}$、$\varepsilon_{\mathrm{PA}}$、$\varepsilon_{\mathrm{cor}}$ 会增加显式安全扣减。此模式没有为任意独立参数组合推导总安全界，因此不报告一个推定的 $\varepsilon_{\mathrm{total}}$。</p>
+    <p>当前页面初始默认值为：$\xi_{\mathrm{Ch}}=5\times10^{-8}$，$\xi_{\mathrm{ph}}=\hat{\varepsilon}=10^{-10}$，$\varepsilon_{\mathrm{cor}}=\varepsilon_{\mathrm{PA}}=2^{-32}$。浏览器保存的输入优先，修改后以输入框和导出配置为准。</p>
+    <h4>安全参数自动分配模式</h4><div class="qkd-equation">$$\varepsilon_{\mathrm{total}}=2(\varepsilon_{\mathrm{sec}}+\varepsilon_{\mathrm{cor}})$$</div><div class="qkd-equation">$$\varepsilon_{\mathrm{sec}}=2\hat{\varepsilon}+\varepsilon_{\mathrm{PA}}+4\sqrt{5\xi}$$</div>
+    <p>自动模式先由最终总预算求得秘密性预算，再分配熵辅助、隐私放大和统计参数。此时两种统计参数使用同一个 $\xi$；该模式与上面的独立输入模式不同。</p>
+<div class="qkd-equation" aria-label="自动分配使用相同统计参数">$$\xi_{\mathrm{Ch}}=\xi_{\mathrm{ph}}=\xi$$</div>
+<div class="qkd-equation" aria-label="最终安全参数到秘密性参数的换算">$$\varepsilon_{\mathrm{sec}}=\frac{\varepsilon_{\mathrm{total}}}{2}-\varepsilon_{\mathrm{cor}}$$</div><div class="qkd-equation" aria-label="安全参数默认分配">$$\hat\varepsilon=\frac{\varepsilon_{\mathrm{sec}}}{8},\quad\varepsilon_{\mathrm{PA}}=\frac{\varepsilon_{\mathrm{sec}}}{4},\quad\xi=\frac{(\varepsilon_{\mathrm{sec}}/8)^2}{5}$$</div>    <p>未加入光强波动、实测计数输入或额外光源标定失效概率。</p>
     <h4>空间收光与 A—B 镜间损耗</h4>
-<div class="qkd-equation" aria-label="光斑直径与几何收光"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>d</mi><mtext>spot</mtext></msub><mo>=</mo><msub><mi>D</mi><mtext>t</mtext></msub><mo>+</mo><mn>2</mn><mi>θ</mi><msub><mi>L</mi><mtext>m</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>η</mi><mtext>geo</mtext></msub><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>,</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>D</mi><mtext>r</mtext></msub><msub><mi>d</mi><mtext>spot</mtext></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow><mo>)</mo></mrow></mrow></mrow></mrow><annotation encoding="application/x-tex">d_{\mathrm{spot}}=D_t+2\theta L_{\mathrm m},\qquad\eta_{\mathrm{geo}}=\min\left\{1,\left(\frac{D_r}{d_{\mathrm{spot}}}\right)^2\right\}</annotation></semantics></math></div><div class="qkd-equation" aria-label="大气损耗与镜间透射率"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>L</mi><mtext>atm,dB</mtext></msub><mo>=</mo><mo>−</mo><msub><mi>α</mi><mtext>atm</mtext></msub><msub><mi>L</mi><mtext>km</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><msub><mi>η</mi><mtext>AB</mtext></msub><mo>=</mo><msub><mi>η</mi><mtext>geo</mtext></msub><msup><mn>10</mn><mfrac><msub><mi>L</mi><mtext>atm,dB</mtext></msub><mn>10</mn></mfrac></msup></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{atm,dB}}=-\alpha_{\mathrm{atm}}L_{\mathrm{km}},\qquad\eta_{\mathrm{AB}}=\eta_{\mathrm{geo}}10^{L_{\mathrm{atm,dB}}/10}</annotation></semantics></math></div><div class="qkd-equation" aria-label="镜间负dB值与全信道非负衰减"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><msub><mi>L</mi><mtext>AB,dB</mtext></msub><mo>=</mo><mn>10</mn><msub><mi mathvariant="normal">log</mi><mn>10</mn></msub><msub><mi>η</mi><mtext>AB</mtext></msub><mo>,</mo><mspace width="0.6em"></mspace><mi>𝓛</mi><mo>=</mo><mo>−</mo><msub><mi>L</mi><mtext>AB,dB</mtext></msub><mo>+</mo><msub><mi>𝓛</mi><mtext>extra</mtext></msub></mrow></mrow><annotation encoding="application/x-tex">L_{\mathrm{AB,dB}}=10\log_{10}\eta_{\mathrm{AB}},\qquad\mathcal L=-L_{\mathrm{AB,dB}}+\mathcal L_{\mathrm{extra}}</annotation></semantics></math></div>    <p>D<sub>t</sub> 和 D<sub>r</sub> 分别为发射与接收口径，d<sub>spot</sub> 为接收面光斑直径，η<sub>geo</sub> 为按面积比估计的收光比例。α<sub>atm</sub> 为大气衰减系数（dB/km），η<sub>AB</sub> 为两镜间透射率，ℒ<sub>extra</sub> 为额外损耗（dB）。发散半角 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math> 用 rad；几何收光中的 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>m</mtext></msub></mrow><annotation encoding="application/x-tex">L_{\mathrm m}</annotation></semantics></math> 用 m，大气衰减中的 <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mtext>km</mtext></msub></mrow><annotation encoding="application/x-tex">L_{\mathrm{km}}</annotation></semantics></math> 用 km。单点表格保留原工具的非正 dB 表示，曲线横轴采用非负的衰减量。</p>
+<div class="qkd-equation" aria-label="光斑直径与几何收光">$$d_{\mathrm{spot}}=D_t+2\theta L_{\mathrm m},\qquad\eta_{\mathrm{geo}}=\min\left\{1,\left(\frac{D_r}{d_{\mathrm{spot}}}\right)^2\right\}$$</div><div class="qkd-equation" aria-label="大气损耗与镜间透射率">$$L_{\mathrm{atm,dB}}=-\alpha_{\mathrm{atm}}L_{\mathrm{km}},\qquad\eta_{\mathrm{AB}}=\eta_{\mathrm{geo}}10^{L_{\mathrm{atm,dB}}/10}$$</div><div class="qkd-equation" aria-label="镜间负dB值与全信道非负衰减">$$L_{\mathrm{AB,dB}}=10\log_{10}\eta_{\mathrm{AB}},\qquad\mathcal L=-L_{\mathrm{AB,dB}}+\mathcal L_{\mathrm{extra}}$$</div>    <p>$D_{t}$ 和 $D_{r}$ 分别为发射与接收口径，$d_{\mathrm{spot}}$ 为接收面光斑直径，$\eta_{\mathrm{geo}}$ 为按面积比估计的收光比例。$\alpha_{\mathrm{atm}}$ 为大气衰减系数（dB/km），$\eta_{\mathrm{AB}}$ 为两镜间透射率，$\mathcal L_{\mathrm{extra}}$ 为额外损耗（dB）。发散半角 $\theta$ 用 rad；几何收光中的 $L_{\mathrm m}$ 用 m，大气衰减中的 $L_{\mathrm{km}}$ 用 km。单点表格保留原工具的非正 dB 表示，曲线横轴采用非负的衰减量。</p>
   </details>
   <noscript>请启用 JavaScript，以计算有限码长成码率并绘制曲线。</noscript>
 </div>
@@ -1092,7 +1093,8 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
     const independent=$('securityMode').value==='independent';
     $('security-auto').hidden=independent;$('security-independent').hidden=!independent;$('epsTotal').disabled=independent;
     ['epsChernoff','epsPhase','epsHat','epsPA'].forEach(id=>$(id).disabled=!independent);
-    $('security-note').innerHTML=independent?'各参数分别输入，具体含义见下方“计算口径与公式”。统计尾概率不是 QBER，隐私放大参数不是密钥保留比例。':'由最终总安全参数自动分配：<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ε</mi><mtext>sec</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>total</mtext></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>ε</mi><mtext>cor</mtext></msub></mrow></mrow></math>；<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mover accent="true"><mi>ε</mi><mo>^</mo></mover><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>8</mn></mfrac></mrow></mrow></math>，<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>ε</mi><mtext>PA</mtext></msub><mo>=</mo><mfrac><msub><mi>ε</mi><mtext>sec</mtext></msub><mn>4</mn></mfrac></mrow></mrow></math>。两种统计参数使用同一预算，详见下方公式。';
+    $('security-note').hidden=!independent;
+    $('security-note-auto').hidden=independent;
   }
   $('securityMode').addEventListener('change',update);
   $('security-defaults').addEventListener('click',()=>{
@@ -1712,7 +1714,7 @@ body.qkd-page #main-content{width:100%!important}body.qkd-page #toc-aside{displa
             <br>
             
                 &nbsp;<i class="fas fa-chart-area"></i>&nbsp;站点总字数:&nbsp;<span
-                        class="white-color">51.9k</span>
+                        class="white-color">52.1k</span>
             
             
             
@@ -1985,22 +1987,6 @@ $(function () {
     <script src="/libs/instantpage/instantpage.js" type="module"></script>
     
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<!-- <script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script> -->
- <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 </body>
 
 </html>
